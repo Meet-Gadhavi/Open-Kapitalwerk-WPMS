@@ -43,16 +43,10 @@ Run it **100% locally** on your machine with an auto-generated SQLite/D1 environ
 ## How the Core Logic Works
 
 ### 1. Dual-Wallet Capital Flow
-```
-  [ Deposits / Recurring Assets ] ──(+)──▶  Financial Wallet  ◀──(−)── [ Liabilities / Expenses ]
-                                               │        ▲
-              Transfer to Invest (──▶)         │        │  (◀──) Withdraw Profits / Capital
-                                               ▼        │        (+ recorded as Asset Income)
-                                            Portfolio Wallet
-                                               │        ▲
-         Allocate to Stock (`Hold` status)     ▼        │  Sell / Unassign / Delete Trade
-                                           [ Active Trades ]
-```
+
+<div align="center">
+  <img src="./public/Gemini_Generated_Image_d2d014cba474b4f7.png" alt="Dual-Wallet Capital Flow Diagram" width="100%" />
+</div>
 
 - **Financial Wallet:** Your primary cash ledger. Initial deposits, scheduled Asset credits, and Liability debits update this balance automatically.
 - **Portfolio Wallet:** Dedicated investment capital pool. You must first transfer funds from the **Financial Wallet** into the **Portfolio Wallet** before assigning buying capital to a trade.
