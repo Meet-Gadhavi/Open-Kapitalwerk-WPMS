@@ -249,6 +249,36 @@ Wenn Ihnen Open-KapitalWerk | WPMS bei der Finanz- und Portfolio-Verwaltung hilf
 
 ---
 
+## Shoutout & Special Thanks
+
+<table width="100%">
+  <tr>
+    <td width="75%" valign="middle">
+      <h3>Unterstützt von Google, Antigravity IDE &amp; Gemini (Helium &amp; Hydrogen)</h3>
+      <p>
+        Ein herzliches Shoutout &amp; besonderes Dankeschön an <strong>Google</strong>, <strong>Antigravity</strong> und <strong>Gemini</strong> für die nahtlose Unterstützung beim Bau von <strong>Open-KapitalWerk | WPMS</strong> — in Kombination aus <strong>klassischem Hand-Coding</strong> und <strong>Antigravity</strong> als unserer <strong>IDE und unserem Coding Agent</strong> für <strong>Brainstorming, Entwicklung und End-to-End-Testing</strong>, angetrieben von den Modellen <strong>Helium</strong> und <strong>Hydrogen</strong> auf den Stufen <strong>High–ExtraHigh</strong>.
+      </p>
+      <ul>
+        <li><strong>Antigravity (IDE &amp; Coding Agent)</strong> — Eingesetzt für Architektur-Brainstorming, Entwicklung neben klassischem Hand-Coding, interaktives Browser-Testing, Edge-Debugging und Installer-Workflows</li>
+        <li><strong>Gemini (Helium &amp; Hydrogen — High bis ExtraHigh)</strong> — KI-gestütztes Engineering, Validierung von Break-even- &amp; Stufen-Formeln, Mehrsprachigkeit und kontinuierliche Fehleranalyse</li>
+        <li><strong>Google</strong> — Cloud- &amp; Web-Plattform-Ökosystem, PWA-Standards und KI-Entwicklerinfrastruktur</li>
+      </ul>
+    </td>
+    <td width="25%" align="center" valign="middle">
+      <p align="center">
+        <img src="./public/shoutouts/google-circle.png" alt="Google" width="68" />
+        &nbsp;
+        <img src="./public/shoutouts/antigravity-circle.png" alt="Antigravity" width="68" />
+        <br /><br />
+        <img src="./public/shoutouts/gemini-circle.png" alt="Gemini" width="68" />
+      </p>
+      <sub><b>Google &bull; Antigravity &bull; Gemini</b></sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## Lizenz
 
 Veröffentlicht unter der **[MIT-Lizenz](./LICENSE)** — Copyright (c) 2026 appByme Developers.

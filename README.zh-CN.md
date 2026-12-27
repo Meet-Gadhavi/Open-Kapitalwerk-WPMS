@@ -249,6 +249,36 @@ Open-Kapitalwerk-WPMS/
 
 ---
 
+## 致谢与特别鸣谢 (Shoutout & Special Thanks)
+
+<table width="100%">
+  <tr>
+    <td width="75%" valign="middle">
+      <h3>由 Google、Antigravity IDE 与 Gemini（Helium &amp; Hydrogen）强力驱动</h3>
+      <p>
+        向 <strong>Google</strong>、<strong>Antigravity</strong> 与 <strong>Gemini</strong> 致以诚挚谢意，感谢它们对 <strong>Open-KapitalWerk | WPMS</strong> 构建全流程的无缝支持——在<strong>手工编写核心代码（raw hand-coding）</strong>的同时，使用 <strong>Antigravity</strong> 作为主力 <strong>IDE 与编程智能体（Coding Agent）</strong>进行<strong>架构头脑风暴、日常开发与端到端测试</strong>，并由运行在 <strong>High–ExtraHigh</strong> 推理等级的 <strong>Helium</strong> 与 <strong>Hydrogen</strong> 模型提供强力赋能。
+      </p>
+      <ul>
+        <li><strong>Antigravity（IDE 与编程智能体）</strong> — 协同手工代码完成架构头脑风暴、全栈开发迭代、自动化浏览器界面测试、边缘调试与桌面安装器构建</li>
+        <li><strong>Gemini（Helium &amp; Hydrogen — High 至 ExtraHigh）</strong> — 辅助工程研发、保本与分步加仓公式校验、多语言本地化及持续问题排查</li>
+        <li><strong>Google</strong> — 云端与 Web 平台生态、PWA 标准及 AI 开发者基础设施支持</li>
+      </ul>
+    </td>
+    <td width="25%" align="center" valign="middle">
+      <p align="center">
+        <img src="./public/shoutouts/google-circle.png" alt="Google" width="68" />
+        &nbsp;
+        <img src="./public/shoutouts/antigravity-circle.png" alt="Antigravity" width="68" />
+        <br /><br />
+        <img src="./public/shoutouts/gemini-circle.png" alt="Gemini" width="68" />
+      </p>
+      <sub><b>Google &bull; Antigravity &bull; Gemini</b></sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## 开源协议
 
 本项目基于 **[MIT License](./LICENSE)** 开源发布 — Copyright (c) 2026 appByme Developers.

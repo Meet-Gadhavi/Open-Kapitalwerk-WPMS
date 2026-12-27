@@ -251,6 +251,36 @@ If Open-KapitalWerk | WPMS helps streamline your investments and cashflows, cons
 
 ---
 
+## Shoutout & Special Thanks
+
+<table width="100%">
+  <tr>
+    <td width="75%" valign="middle">
+      <h3>Powered by Google, Antigravity IDE &amp; Gemini (Helium &amp; Hydrogen)</h3>
+      <p>
+        A huge shoutout &amp; special thanks to <strong>Google</strong>, <strong>Antigravity</strong>, and <strong>Gemini</strong> for seamlessly supporting the entire build of <strong>Open-KapitalWerk | WPMS</strong> — pairing <strong>raw hand-coding</strong> with <strong>Antigravity</strong> as our primary <strong>IDE and coding agent</strong> for <strong>brainstorming, development, and end-to-end testing</strong>, powered by the <strong>Helium</strong> and <strong>Hydrogen</strong> models running at <strong>High–ExtraHigh</strong> reasoning.
+      </p>
+      <ul>
+        <li><strong>Antigravity (IDE &amp; Coding Agent)</strong> — Used for architecture brainstorming, iterative development alongside raw hand-coding, interactive browser testing, edge debugging, and Electron installer workflows</li>
+        <li><strong>Gemini (Helium &amp; Hydrogen — High to ExtraHigh)</strong> — AI-assisted engineering, break-even &amp; step-scaling formula verification, multi-language localization, and continuous problem-solving</li>
+        <li><strong>Google</strong> — Cloud &amp; web platform ecosystem, PWA standards, and AI developer infrastructure</li>
+      </ul>
+    </td>
+    <td width="25%" align="center" valign="middle">
+      <p align="center">
+        <img src="./public/shoutouts/google-circle.png" alt="Google" width="68" />
+        &nbsp;
+        <img src="./public/shoutouts/antigravity-circle.png" alt="Antigravity" width="68" />
+        <br /><br />
+        <img src="./public/shoutouts/gemini-circle.png" alt="Gemini" width="68" />
+      </p>
+      <sub><b>Google &bull; Antigravity &bull; Gemini</b></sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## License
 
 Released under the **[MIT License](./LICENSE)** — Copyright (c) 2026 appByme Developers.
