@@ -256,12 +256,12 @@ Open-Kapitalwerk-WPMS/
     <td width="75%" valign="middle">
       <h3>感谢 Google、Antigravity IDE、Gemini（Helium &amp; Hydrogen）与 Cloudflare</h3>
       <p>
-        非常感谢 <strong>Google</strong>、<strong>Antigravity</strong>、<strong>Gemini</strong> 和 <strong>Cloudflare</strong> 让 <strong>Open-KapitalWerk | WPMS</strong> 得以顺利完成。整个项目是我们通过 <strong>手工编写代码（raw hand-coding）</strong>，配合 <strong>Antigravity</strong> 作为 <strong>IDE 与编程智能体（Coding Agent）</strong> 来做 <strong>想法碰撞、功能开发和全面测试</strong> 一起打磨出来的，背后主要使用了运行在 <strong>High 到 ExtraHigh</strong> 模式的 <strong>Helium</strong> 和 <strong>Hydrogen</strong> 模型。同时特别感谢 <strong>Cloudflare</strong> 提供的 <strong>免费 Workers 托管和免费 D1 数据库</strong>，让每个人都能零成本自建这套系统。
+        非常感谢 <strong>Google</strong>、<strong>Antigravity</strong>、<strong>Gemini</strong> 和 <strong>Cloudflare</strong> 让 <strong>Open-KapitalWerk | WPMS</strong> 得以顺利完成。整个项目是我们通过 <strong>手工编写代码（raw hand-coding）</strong>，配合 <strong>Antigravity</strong> 作为 <strong>IDE 与编程智能体（Coding Agent）</strong> 来做 <strong>想法碰撞、功能开发和全面测试</strong> 一起打磨出来的，背后主要使用了运行在 <strong>High 到 ExtraHigh</strong> 模式的 <strong>Helium</strong> 和 <strong>Hydrogen</strong> 模型。同时特别感谢 <strong>Cloudflare（Free Tier 免费套餐）</strong> 提供的 <strong>免费 Workers 托管和免费 D1 数据库</strong>，让每个人都能零成本自建这套系统。
       </p>
       <ul>
         <li><strong>Antigravity（IDE 与编程智能体）：</strong> 和手写代码配合一起梳理方案、写功能、做浏览器真机测试、修 Bug，并打包 Electron 安装器。</li>
         <li><strong>Gemini（Helium &amp; Hydrogen，High / ExtraHigh 模式）：</strong> 帮忙核对仓位和保本算法、排查边界问题，并完成多语言文档翻译。</li>
-        <li><strong>Cloudflare（免费托管与数据库）：</strong> 通过免费的 Cloudflare Workers 和 Cloudflare D1 SQL 数据库，支撑整套在线服务的零成本托管。</li>
+        <li><strong>Cloudflare（Free Tier 免费托管与数据库）：</strong> 通过 Cloudflare Workers 与 Cloudflare D1 SQL 数据库的 Free Tier 免费套餐，支撑整套在线服务的零成本托管。</li>
         <li><strong>Google：</strong> 提供了好用的 Web 能力、PWA 标准以及整套 AI 开发工具支持。</li>
       </ul>
     </td>

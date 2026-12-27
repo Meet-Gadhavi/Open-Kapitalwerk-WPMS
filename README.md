@@ -256,12 +256,12 @@ If Open-KapitalWerk | WPMS helps you manage your cashflows and trades, you can s
     <td width="75%" valign="middle">
       <h3>Built with Google, Antigravity IDE, Gemini (Helium &amp; Hydrogen) &amp; Cloudflare</h3>
       <p>
-        Shoutout and special thanks to <strong>Google</strong>, <strong>Antigravity</strong>, <strong>Gemini</strong>, and <strong>Cloudflare</strong> for making <strong>Open-KapitalWerk | WPMS</strong> possible. We built this project with <strong>raw hand-coding</strong> alongside <strong>Antigravity</strong> as our <strong>IDE and coding agent</strong> for <strong>brainstorming, development, and testing</strong>, using the <strong>Helium</strong> and <strong>Hydrogen</strong> models at <strong>High to ExtraHigh</strong>. And a huge thank you to <strong>Cloudflare</strong> for providing <strong>free hosting and a free database</strong> on Workers and D1 so anyone can self-host this app at zero cost.
+        Shoutout and special thanks to <strong>Google</strong>, <strong>Antigravity</strong>, <strong>Gemini</strong>, and <strong>Cloudflare</strong> for making <strong>Open-KapitalWerk | WPMS</strong> possible. We built this project with <strong>raw hand-coding</strong> alongside <strong>Antigravity</strong> as our <strong>IDE and coding agent</strong> for <strong>brainstorming, development, and testing</strong>, using the <strong>Helium</strong> and <strong>Hydrogen</strong> models at <strong>High to ExtraHigh</strong>. And a huge thank you to <strong>Cloudflare (Free Tier)</strong> for providing <strong>free hosting and a free database</strong> on Workers and D1 so anyone can self-host this app at zero cost.
       </p>
       <ul>
         <li><strong>Antigravity (IDE &amp; Coding Agent):</strong> Used with raw hand-coding for brainstorming, building features, browser testing, debugging, and packaging the Electron installer.</li>
         <li><strong>Gemini (Helium &amp; Hydrogen at High / ExtraHigh):</strong> Helped verify trade math, fix edge bugs, write translations, and speed up development tasks.</li>
-        <li><strong>Cloudflare (Free Hosting &amp; Database):</strong> Powers the live app with free serverless hosting on Cloudflare Workers and free SQL storage on Cloudflare D1.</li>
+        <li><strong>Cloudflare (Free Tier Hosting &amp; Database):</strong> Powers the live app with free-tier serverless hosting on Cloudflare Workers and free-tier SQL storage on Cloudflare D1.</li>
         <li><strong>Google:</strong> Provides the web platform, PWA capabilities, and AI developer stack behind the tools.</li>
       </ul>
     </td>

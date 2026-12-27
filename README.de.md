@@ -256,12 +256,12 @@ Wenn Ihnen Open-KapitalWerk | WPMS beim Verwalten Ihrer Finanzen hilft, freuen w
     <td width="75%" valign="middle">
       <h3>Gebaut mit Google, Antigravity IDE, Gemini (Helium &amp; Hydrogen) &amp; Cloudflare</h3>
       <p>
-        Ein großes Shoutout &amp; Dankeschön an <strong>Google</strong>, <strong>Antigravity</strong>, <strong>Gemini</strong> und <strong>Cloudflare</strong>. Wir haben <strong>Open-KapitalWerk | WPMS</strong> mit <strong>klassischem Hand-Coding</strong> gebaut und dabei <strong>Antigravity</strong> als unsere <strong>IDE und unseren Coding Agent</strong> für <strong>Brainstorming, Entwicklung und Testing</strong> genutzt, angetrieben von den Modellen <strong>Helium</strong> und <strong>Hydrogen</strong> auf <strong>High bis ExtraHigh</strong>. Ein riesiges Danke geht auch an <strong>Cloudflare</strong> für das <strong>kostenlose Hosting und die kostenlose Datenbank</strong> mit Workers und D1.
+        Ein großes Shoutout &amp; Dankeschön an <strong>Google</strong>, <strong>Antigravity</strong>, <strong>Gemini</strong> und <strong>Cloudflare</strong>. Wir haben <strong>Open-KapitalWerk | WPMS</strong> mit <strong>klassischem Hand-Coding</strong> gebaut und dabei <strong>Antigravity</strong> als unsere <strong>IDE und unseren Coding Agent</strong> für <strong>Brainstorming, Entwicklung und Testing</strong> genutzt, angetrieben von den Modellen <strong>Helium</strong> und <strong>Hydrogen</strong> auf <strong>High bis ExtraHigh</strong>. Ein riesiges Danke geht auch an <strong>Cloudflare (Free Tier)</strong> für das <strong>kostenlose Hosting und die kostenlose Datenbank</strong> mit Workers und D1.
       </p>
       <ul>
         <li><strong>Antigravity (IDE &amp; Coding Agent):</strong> Zusammen mit klassischem Hand-Coding für Brainstorming, Feature-Entwicklung, Browser-Tests, Bugfixes und den Electron-Installer genutzt.</li>
         <li><strong>Gemini (Helium &amp; Hydrogen auf High / ExtraHigh):</strong> Half bei der Prüfung der Trade-Mathematik, beim Lösen schwieriger Fehler und bei den Übersetzungen.</li>
-        <li><strong>Cloudflare (Kostenloses Hosting &amp; Datenbank):</strong> Stellt kostenloses Serverless-Hosting über Cloudflare Workers und kostenlosen SQL-Speicher mit Cloudflare D1 bereit.</li>
+        <li><strong>Cloudflare (Free Tier Hosting &amp; Datenbank):</strong> Stellt über den Free Tier kostenloses Serverless-Hosting mit Cloudflare Workers und kostenlosen SQL-Speicher mit Cloudflare D1 bereit.</li>
         <li><strong>Google:</strong> Liefert die Web- und PWA-Plattform sowie die KI-Entwicklerbasis hinter diesen Tools.</li>
       </ul>
     </td>
