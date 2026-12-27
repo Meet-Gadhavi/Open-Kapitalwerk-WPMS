@@ -53,6 +53,11 @@ Run it **100% locally** on your machine with an auto-generated SQLite/D1 environ
 - **Withdrawing Profits:** Withdrawing available cash from the **Portfolio Wallet** moves money back into your **Financial Wallet** and logs a matching realized income entry in **Accounts -> Assets**.
 
 ### 2. Multi-Step Trade Sizing & Fee Engine
+
+<div align="center">
+  <img src="./public/Gemini_Generated_Image_8012166927a8de91.png" alt="Deterministic Trade Math (Per Row)" width="100%" />
+</div>
+
 Each trade in **Portfolio** follows deterministic math computed cleanly per row:
 - **Preset 4-Step Scaling (Editable):** Default weights `[10%, 20%, 30%, 40%]` triggered across pullback drops `[0%, -7%, -15%, -25%]` from Entry Price $P_1$ — plus unlimited custom buying & selling steps.
 - **Status Gate:** Buying steps are locked until the trade status is set to **`Hold`** so capital is only committed deliberately.
@@ -60,6 +65,15 @@ Each trade in **Portfolio** follows deterministic math computed cleanly per row:
 - **Safe Unassignment:** Selling, deleting, or resetting unexecuted trades returns assigned capital back to the **Portfolio Wallet** cleanly.
 
 ### 3. Automated Cashflow Scheduler & Notifications
+
+<div align="center">
+  <img src="./public/Gemini_Generated_Image_db7acf866d425c5a.png" alt="Recurring Scheduler & Execution" width="100%" />
+</div>
+
+<div align="center">
+  <img src="./public/Gemini_Generated_Image_db7acf866d425c5a%20(1).png" alt="Two-Stage Alert & Notification Flow" width="100%" />
+</div>
+
 - Runs locally in the browser session and globally every 15 minutes (`*/15 * * * *`) on Cloudflare Workers (`worker/index.ts`).
 - Supports **Daily**, **Weekly**, **Monthly**, **Half-Yearly (6M)**, and **Yearly** schedules with exact date & time pickers.
 - When notifications are enabled on an Asset or Liability, sends **two alerts**:
@@ -67,6 +81,11 @@ Each trade in **Portfolio** follows deterministic math computed cleanly per row:
   2. **Execution Confirmation** once credited/deducted — delivered via **Brevo / Mailjet** branded HTML emails and/or **VAPID Web Push** mobile notifications (even when the installed PWA is closed).
 
 ### 4. Authentication & Workspace Isolation
+
+<div align="center">
+  <img src="./public/Gemini_Generated_Image_576112afc674e92c.png" alt="Authentication & Workspace Isolation" width="100%" />
+</div>
+
 - Per-user accounts (`0002_auth_users.sql`) secured with **PBKDF2 password hashing** and `HttpOnly` session cookies (`kw_session`).
 - Each user can maintain multiple completely isolated **Workspaces** with independent currencies (`$`, `₹`, `€`, `£`, `¥`), step percentages, fee modes, wallets, accounts, and trade tables.
 
