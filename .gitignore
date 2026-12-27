@@ -17,6 +17,12 @@ dist-ssr
 .setup-state.json
 start-local.bat
 start-local.sh
+*.exe
+installer/app-dist
+installer/dist-exe
+installer/resources
+installer/.stage-repo
+installer/scripts/setup-engine.mjs
 
 # Editor directories and files
 .vscode/*

@@ -1,0 +1,52 @@
+{
+  "name": "open-kapitalwerk-wpms-installer",
+  "version": "1.0.0",
+  "description": "Standalone Electron installer for Open-KapitalWerk | WPMS",
+  "main": "main.cjs",
+  "license": "MIT",
+  "scripts": {
+    "build:exe": "node ./scripts/build-installer.mjs"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.appbyme.openkapitalwerk.installer",
+    "productName": "Open-KapitalWerk-WPMS-Setup",
+    "directories": {
+      "output": "dist-exe"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "scripts/setup-engine.mjs",
+      "app-dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/repo-bundle.zip",
+        "to": "repo-bundle.zip"
+      },
+      {
+        "from": "../public/kapitalwerk.ico",
+        "to": "kapitalwerk.ico"
+      }
+    ],
+    "win": {
+      "icon": "../public/kapitalwerk.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "Open-KapitalWerk-WPMS-Setup.exe"
+    }
+  }
+}

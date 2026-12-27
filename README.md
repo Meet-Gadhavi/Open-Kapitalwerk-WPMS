@@ -93,20 +93,19 @@ Each trade in **Portfolio** follows deterministic math computed cleanly per row:
 
 ### Run the Interactive Installer
 
-#### Windows
-Double-click **`Setup-KapitalWerk.bat`**, or run in terminal:
-```powershell
-npm install
-npm run dev -- --open
-```
+#### Windows (Recommended — Standalone `.exe` Installer)
+1. Download **`Open-KapitalWerk-WPMS-Setup.exe`** directly from **[GitHub Releases](../../releases/latest)**.
+2. Double-click **`Open-KapitalWerk-WPMS-Setup.exe`** and complete the full onboarding right inside the custom KapitalWerk installer window — no terminal commands or manual setup needed:
+   - Choose your **Installation Folder** and copy method (**Bundled Offline Package** packed inside the `.exe`, or **Clone from GitHub**).
+   - Pick your built-in setup mode right inside onboarding: **Local Workstation (`5 Steps`, `localhost:8787` + Desktop shortcut)** or **Cloudflare Cloud Setup (`7 Steps`, `*.workers.dev` + D1)**.
 
-#### macOS / Linux
+#### macOS / Linux (From Source)
 ```bash
 npm install
 npm run dev -- --open
 ```
 
-The Setup Wizard opens automatically at `http://localhost:5173/` and adapts to your chosen target infrastructure:
+The Setup Wizard opens inside the Windows `.exe` installer (or automatically at `http://localhost:5173/` on macOS/Linux) and guides you through:
 1. **Choose Infrastructure** — Pick **Local Workstation (5 Steps)** (`http://localhost:8787`, no cloud credentials needed) or **Cloudflare Cloud Infrastructure (7 Steps)** (`*.workers.dev` + Cloudflare D1).
 2. **Credits & Terms** — Attribution to **appByme Developers** ([Support Us](https://apps-by-me.netlify.app/cookie)) plus expandable MIT License, Financial Disclaimer, and Zero-Telemetry Privacy Policy accordions.
 3. **Email & Push Notifications *(Optional)*** — Enter optional Brevo / Mailjet & Web Push keys, or skip (the wizard and app clearly notify you when no email provider is configured so only browser/PWA phone alerts run).
@@ -126,6 +125,7 @@ The Setup Wizard opens automatically at `http://localhost:5173/` and adapts to y
 ```text
 Open-Kapitalwerk-WPMS/
 ├── migrations/                  # Cloudflare D1 SQL schemas (portfolio, auth, email logs, push)
+├── installer/                   # Standalone Windows Electron installer source & Build-Installer.bat
 ├── public/                      # Logos, PWA icons, manifest, service worker
 ├── scripts/setup-engine.mjs     # Local & Cloudflare Workers/D1 automated setup middleware
 ├── src/

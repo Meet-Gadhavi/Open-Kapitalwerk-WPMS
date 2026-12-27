@@ -349,9 +349,23 @@ async function forwardApiToLocalWorker(req, res) {
   }
 }
 
-export function createSetupMiddleware(projectRoot) {
+export function createSetupMiddleware(projectRootOrGetter, options = {}) {
+  let electronSetupCompleted = false;
+
   return async (req, res, next) => {
+    const projectRoot =
+      typeof projectRootOrGetter === 'function' ? projectRootOrGetter() : projectRootOrGetter;
     const urlPath = (req.url || '').split('?')[0];
+
+    if (options.electronMode) {
+      if (urlPath === '/api/auth/me') {
+        return sendJson(res, { user: null });
+      }
+      if (urlPath === '/api/notifications/status') {
+        return sendJson(res, { emailAlertsConfigured: false, pushConfigured: false });
+      }
+    }
+
     if (urlPath.startsWith('/api/') && !urlPath.startsWith('/api/setup/')) {
       return forwardApiToLocalWorker(req, res);
     }
@@ -360,8 +374,15 @@ export function createSetupMiddleware(projectRoot) {
     }
 
     if (urlPath === '/api/setup/status' && req.method === 'GET') {
+      if (options.electronMode) {
+        return sendJson(res, {
+          inSetupServer: true,
+          isElectron: true,
+          completed: electronSetupCompleted,
+        });
+      }
       const st = readState(projectRoot);
-      return sendJson(res, { inSetupServer: true, ...st });
+      return sendJson(res, { inSetupServer: true, isElectron: false, ...st });
     }
 
     if (urlPath === '/api/setup/general' && req.method === 'POST') {
@@ -592,6 +613,7 @@ export function createSetupMiddleware(projectRoot) {
             localUrl: 'http://localhost:8787',
             shortcutPath,
           });
+          electronSetupCompleted = true;
           emit({
             type: 'done',
             mode: 'local',
@@ -719,6 +741,7 @@ export function createSetupMiddleware(projectRoot) {
           databaseName,
           databaseId,
         });
+        electronSetupCompleted = true;
         emit({
           type: 'done',
           mode: 'cloudflare',

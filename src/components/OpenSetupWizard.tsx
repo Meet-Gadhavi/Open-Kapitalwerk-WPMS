@@ -10,6 +10,7 @@ import {
   Coins01Icon,
   ComputerIcon,
   Database01Icon,
+  Folder01Icon,
   InformationCircleIcon,
   Link01Icon,
   LockPasswordIcon,
@@ -20,6 +21,14 @@ import { Diamond } from './diamond';
 
 type SetupStep = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 type InfraMode = 'local' | 'cloudflare';
+type RepoSourceMode = 'bundled' | 'github';
+
+interface KwInstallerBridge {
+  getDefaults: () => Promise<{ defaultInstallDir: string; hasBundledRepo: boolean }>;
+  pickFolder: (currentPath?: string) => Promise<string | null>;
+  openExternal: (url: string) => Promise<void>;
+  closeWindow: () => Promise<void>;
+}
 
 interface StreamEvent {
   type: 'status' | 'done' | 'error';
@@ -141,6 +150,35 @@ export const OpenSetupWizard: React.FC = () => {
   const [emailFrom, setEmailFrom] = useState('');
   const [vapidSubject, setVapidSubject] = useState('');
   const [vapidPublicKey, setVapidPublicKey] = useState('');
+  const installerBridge =
+    typeof window !== 'undefined'
+      ? (window as Window & { kwInstaller?: KwInstallerBridge }).kwInstaller
+      : undefined;
+  const isElectronInstaller = Boolean(installerBridge);
+
+  const [installDir, setInstallDir] = useState('');
+  const [hasBundledRepo, setHasBundledRepo] = useState(true);
+  const [repoSourceMode, setRepoSourceMode] = useState<RepoSourceMode>('bundled');
+  const [gitHubUrl, setGitHubUrl] = useState(
+    'https://github.com/appsbyme/Open-Kapitalwerk-WPMS.git'
+  );
+  const [generalSkipped, setGeneralSkipped] = useState(true);
+  const [repoPrepared, setRepoPrepared] = useState(false);
+
+  useEffect(() => {
+    if (!installerBridge) return;
+    installerBridge
+      .getDefaults()
+      .then((defaults) => {
+        if (defaults.defaultInstallDir) setInstallDir(defaults.defaultInstallDir);
+        setHasBundledRepo(Boolean(defaults.hasBundledRepo));
+        if (!defaults.hasBundledRepo) setRepoSourceMode('github');
+      })
+      .catch(() => {
+        // ignore fallback
+      });
+  }, [installerBridge]);
+
   const [vapidPrivateKey, setVapidPrivateKey] = useState('');
   const [emailConfigured, setEmailConfigured] = useState(false);
 
@@ -243,10 +281,37 @@ export const OpenSetupWizard: React.FC = () => {
     }
   };
 
+  const saveGeneralSecretsToEngine = async (skip: boolean) => {
+    const res = await fetch('/api/setup/general', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        skipped: skip,
+        brevoApiKey: skip ? '' : brevoApiKey,
+        emailFrom: skip ? '' : emailFrom,
+        vapidSubject: skip ? '' : vapidSubject,
+        vapidPublicKey: skip ? '' : vapidPublicKey,
+        vapidPrivateKey: skip ? '' : vapidPrivateKey,
+      }),
+    });
+    if (!res.ok) {
+      const data = (await res.json()) as { error?: string };
+      throw new Error(data.error ?? 'Failed to save general config');
+    }
+  };
+
   const handleSaveGeneral = async (skip: boolean) => {
     const hasEmailCreds = !skip && Boolean(brevoApiKey.trim()) && Boolean(emailFrom.trim());
     setEmailConfigured(hasEmailCreds);
+    setGeneralSkipped(skip);
     setErrorMsg(null);
+
+    // In Electron mode before folder extraction, hold secrets in memory until Step 5 installs the folder
+    if (isElectronInstaller && !repoPrepared) {
+      setStep(5);
+      return;
+    }
+
     setProcessingDone(false);
     setProcessingTitle('Configuring Notification & Push Credentials...');
     setStatusLogs([
@@ -255,22 +320,7 @@ export const OpenSetupWizard: React.FC = () => {
         : 'Saving email provider & Web Push credentials...',
     ]);
     try {
-      const res = await fetch('/api/setup/general', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          skipped: skip,
-          brevoApiKey: skip ? '' : brevoApiKey,
-          emailFrom: skip ? '' : emailFrom,
-          vapidSubject: skip ? '' : vapidSubject,
-          vapidPublicKey: skip ? '' : vapidPublicKey,
-          vapidPrivateKey: skip ? '' : vapidPrivateKey,
-        }),
-      });
-      if (!res.ok) {
-        const data = (await res.json()) as { error?: string };
-        throw new Error(data.error ?? 'Failed to save general config');
-      }
+      await saveGeneralSecretsToEngine(skip);
       setStatusLogs((prev) => [...prev, 'Notification configuration saved.']);
       setProcessingDone(true);
       await new Promise((resolve) => window.setTimeout(resolve, 350));
@@ -284,13 +334,35 @@ export const OpenSetupWizard: React.FC = () => {
     }
   };
 
+  const ensureElectronRepoAndSecrets = async () => {
+    if (!isElectronInstaller) return;
+    if (!repoPrepared) {
+      setStatusLogs((prev) => [...prev, `Preparing destination folder ${installDir}...`]);
+      const prepRes = await consumeNdjsonStream('/api/setup/prepare-repo', {
+        installDir,
+        sourceMode: repoSourceMode,
+        gitHubUrl,
+      });
+      if (!prepRes) throw new Error('Repository setup did not finish.');
+      setRepoPrepared(true);
+    }
+    setStatusLogs((prev) => [...prev, 'Saving notification & Web Push secrets...']);
+    await saveGeneralSecretsToEngine(generalSkipped);
+  };
+
   const handleLocalFullSetup = async () => {
     setErrorMsg(null);
     setProcessingDone(false);
     setProcessingTitle('Setting up Local Open-KapitalWerk | WPMS...');
-    setStatusLogs(['Preparing local environment & launcher scripts...']);
+    setStatusLogs([
+      isElectronInstaller
+        ? 'Starting local repository & environment installation...'
+        : 'Preparing local environment & launcher scripts...',
+    ]);
 
     try {
+      await ensureElectronRepoAndSecrets();
+
       const hostRes = await consumeNdjsonStream('/api/setup/hosting', { skip: true });
       if (!hostRes) throw new Error('Local hosting setup did not finish.');
 
@@ -314,25 +386,66 @@ export const OpenSetupWizard: React.FC = () => {
   };
 
   const handleHosting = async (skip: boolean) => {
-    const result = await streamAction(
-      '/api/setup/hosting',
-      skip
-        ? { skip: true }
-        : {
-            skip: false,
-            accountId: cfAccountId,
-            apiToken: cfApiToken,
-            workerName,
-          },
+    if (!isElectronInstaller) {
+      const result = await streamAction(
+        '/api/setup/hosting',
+        skip
+          ? { skip: true }
+          : {
+              skip: false,
+              accountId: cfAccountId,
+              apiToken: cfApiToken,
+              workerName,
+            },
+        skip
+          ? 'Setting up Local Startup Environment...'
+          : 'Deploying Hosting on Cloudflare Workers...'
+      );
+      if (!result) return;
+      if (result.mode) setSetupMode(result.mode);
+      if (result.liveUrl) setLiveUrl(result.liveUrl);
+      if (result.localUrl) setLocalUrl(result.localUrl);
+      setStep(6);
+      return;
+    }
+
+    setErrorMsg(null);
+    setProcessingDone(false);
+    setProcessingTitle(
       skip
         ? 'Setting up Local Startup Environment...'
-        : 'Deploying Hosting on Cloudflare Workers...'
+        : 'Extracting Repo & Deploying Hosting on Cloudflare Workers...'
     );
-    if (!result) return;
-    if (result.mode) setSetupMode(result.mode);
-    if (result.liveUrl) setLiveUrl(result.liveUrl);
-    if (result.localUrl) setLocalUrl(result.localUrl);
-    setStep(6);
+    setStatusLogs(['Preparing repository & Cloudflare Workers deploy...']);
+
+    try {
+      await ensureElectronRepoAndSecrets();
+      const result = await consumeNdjsonStream(
+        '/api/setup/hosting',
+        skip
+          ? { skip: true }
+          : {
+              skip: false,
+              accountId: cfAccountId,
+              apiToken: cfApiToken,
+              workerName,
+            }
+      );
+      if (!result) throw new Error('Hosting deployment did not complete.');
+      if (result.mode) setSetupMode(result.mode);
+      if (result.liveUrl) setLiveUrl(result.liveUrl);
+      if (result.localUrl) setLocalUrl(result.localUrl);
+
+      setProcessingDone(true);
+      await new Promise((resolve) => window.setTimeout(resolve, 450));
+      setProcessingTitle(null);
+      setProcessingDone(false);
+      setStep(6);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Hosting deployment failed.');
+      setProcessingTitle(null);
+      setProcessingDone(false);
+    }
   };
 
   const handleDatabase = async (skip: boolean) => {
@@ -509,9 +622,120 @@ export const OpenSetupWizard: React.FC = () => {
                 </div>
               </div>
 
+              {isElectronInstaller && (
+                <div className="space-y-4 rounded-xl border border-[#E6DEFF] bg-[#F8F6FF] p-4">
+                  <div>
+                    <label className="mb-1.5 block text-xs font-bold text-[#35168A]">
+                      Installation Folder
+                    </label>
+                    <div className="flex flex-col gap-2 sm:flex-row">
+                      <input
+                        type="text"
+                        value={installDir}
+                        onChange={(e) => {
+                          setInstallDir(e.target.value);
+                          setRepoPrepared(false);
+                        }}
+                        placeholder="C:\Users\You\AppData\Local\Open-KapitalWerk-WPMS"
+                        className="flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs outline-none focus:border-[#5628D9] focus:ring-2 focus:ring-[#5628D9]/20"
+                      />
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const picked = await installerBridge?.pickFolder(installDir);
+                          if (picked) {
+                            setInstallDir(picked);
+                            setRepoPrepared(false);
+                          }
+                        }}
+                        className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#D4C6FB] bg-white px-3.5 py-2 text-xs font-semibold text-[#35168A] transition hover:bg-[#F4F0FF]"
+                      >
+                        <HugeiconsIcon icon={Folder01Icon} size={14} strokeWidth={2} />
+                        <span>Browse Folder</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="mb-1.5 text-xs font-bold text-[#35168A]">
+                      Repository Package Source
+                    </div>
+                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                      <button
+                        type="button"
+                        disabled={!hasBundledRepo}
+                        onClick={() => {
+                          setRepoSourceMode('bundled');
+                          setRepoPrepared(false);
+                        }}
+                        className={`flex flex-col items-start rounded-xl border p-3 text-left transition ${
+                          repoSourceMode === 'bundled'
+                            ? 'border-[#5628D9] bg-white ring-2 ring-[#5628D9]/20'
+                            : 'border-[#E6DEFF] bg-white/70 hover:bg-white'
+                        } disabled:cursor-not-allowed disabled:opacity-50`}
+                      >
+                        <div className="flex w-full items-center justify-between gap-2">
+                          <span className="text-xs font-bold text-[#35168A]">
+                            Bundled Offline Package
+                          </span>
+                          <span className="rounded-full bg-[#F4F0FF] px-2 py-0.5 text-[10px] font-semibold text-[#5628D9]">
+                            Packed In EXE
+                          </span>
+                        </div>
+                        <p className="mt-1 text-[11px] text-slate-600">
+                          Extracts the complete repo directly from this installer (no Git needed).
+                        </p>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setRepoSourceMode('github');
+                          setRepoPrepared(false);
+                        }}
+                        className={`flex flex-col items-start rounded-xl border p-3 text-left transition ${
+                          repoSourceMode === 'github'
+                            ? 'border-[#5628D9] bg-white ring-2 ring-[#5628D9]/20'
+                            : 'border-[#E6DEFF] bg-white/70 hover:bg-white'
+                        }`}
+                      >
+                        <div className="flex w-full items-center justify-between gap-2">
+                          <span className="text-xs font-bold text-[#35168A]">
+                            Clone Latest from GitHub
+                          </span>
+                          <span className="rounded-full bg-[#F4F0FF] px-2 py-0.5 text-[10px] font-semibold text-slate-600">
+                            git clone
+                          </span>
+                        </div>
+                        <p className="mt-1 text-[11px] text-slate-600">
+                          Runs <code>git clone</code> into the selected destination folder.
+                        </p>
+                      </button>
+                    </div>
+
+                    {repoSourceMode === 'github' && (
+                      <div className="mt-2.5">
+                        <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+                          GitHub Repository URL
+                        </label>
+                        <input
+                          type="text"
+                          value={gitHubUrl}
+                          onChange={(e) => setGitHubUrl(e.target.value)}
+                          placeholder="https://github.com/<username>/Open-Kapitalwerk-WPMS.git"
+                          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs outline-none focus:border-[#5628D9] focus:ring-2 focus:ring-[#5628D9]/20"
+                        />
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
               <div className="space-y-3">
                 <div className="text-xs font-bold text-[#35168A]">
-                  1. Choose Your Target Infrastructure
+                  {isElectronInstaller
+                    ? 'Choose Your Target Infrastructure'
+                    : '1. Choose Your Target Infrastructure'}
                 </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <button
@@ -604,8 +828,9 @@ export const OpenSetupWizard: React.FC = () => {
               <div className="flex justify-end border-t border-[#F4F0FF] pt-4">
                 <button
                   type="button"
+                  disabled={isElectronInstaller && !installDir.trim()}
                   onClick={() => setStep(2)}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#5628D9] px-5 py-2 text-xs font-semibold text-white transition hover:bg-[#461EB8]"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#5628D9] px-5 py-2 text-xs font-semibold text-white transition hover:bg-[#461EB8] disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   <span>
                     Continue with {infraMode === 'local' ? 'Local Setup' : 'Cloudflare Setup'}
@@ -1201,6 +1426,16 @@ export const OpenSetupWizard: React.FC = () => {
 
               {setupMode === 'cloudflare' ? (
                 <div className="space-y-4 rounded-xl border border-[#D4C6FB] bg-[#F4F0FF]/60 p-5">
+                  {isElectronInstaller && installDir && (
+                    <div>
+                      <div className="text-xs font-semibold text-slate-600">
+                        Installed Repository Folder
+                      </div>
+                      <div className="mt-1 font-mono-num text-xs font-semibold text-[#35168A] break-all">
+                        {installDir}
+                      </div>
+                    </div>
+                  )}
                   <div>
                     <div className="text-xs font-semibold text-slate-600">
                       Your Live Working URL
@@ -1212,18 +1447,50 @@ export const OpenSetupWizard: React.FC = () => {
                   <p className="text-xs text-slate-600">
                     D1 database migrations, secrets, and Worker bindings are all published. Click below to open your live site and complete Workspace setup with ease!
                   </p>
-                  <a
-                    href={liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#5628D9] px-5 py-2.5 font-['Open_Sans'] text-xs font-semibold text-white transition hover:bg-[#461EB8]"
-                  >
-                    <span>Complete Onboarding at Live KapitalWerk</span>
-                    <HugeiconsIcon icon={ArrowRight01Icon} size={14} strokeWidth={2} />
-                  </a>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {isElectronInstaller ? (
+                      <button
+                        type="button"
+                        onClick={() => void installerBridge?.openExternal(liveUrl)}
+                        className="inline-flex items-center gap-2 rounded-lg bg-[#5628D9] px-5 py-2.5 font-['Open_Sans'] text-xs font-semibold text-white transition hover:bg-[#461EB8]"
+                      >
+                        <span>Complete Onboarding at Live KapitalWerk</span>
+                        <HugeiconsIcon icon={ArrowRight01Icon} size={14} strokeWidth={2} />
+                      </button>
+                    ) : (
+                      <a
+                        href={liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-lg bg-[#5628D9] px-5 py-2.5 font-['Open_Sans'] text-xs font-semibold text-white transition hover:bg-[#461EB8]"
+                      >
+                        <span>Complete Onboarding at Live KapitalWerk</span>
+                        <HugeiconsIcon icon={ArrowRight01Icon} size={14} strokeWidth={2} />
+                      </a>
+                    )}
+                    {isElectronInstaller && (
+                      <button
+                        type="button"
+                        onClick={() => void installerBridge?.closeWindow()}
+                        className="rounded-lg border border-[#D4C6FB] bg-white px-4 py-2.5 text-xs font-semibold text-[#35168A] transition hover:bg-[#F4F0FF]"
+                      >
+                        Finish &amp; Close Installer
+                      </button>
+                    )}
+                  </div>
                 </div>
               ) : (
                 <div className="space-y-4 rounded-xl border border-[#D4C6FB] bg-[#F4F0FF]/60 p-5">
+                  {isElectronInstaller && installDir && (
+                    <div>
+                      <div className="text-xs font-semibold text-slate-600">
+                        Installed Repository Folder
+                      </div>
+                      <div className="mt-1 font-mono-num text-xs font-semibold text-[#35168A] break-all">
+                        {installDir}
+                      </div>
+                    </div>
+                  )}
                   <div>
                     <div className="text-xs font-semibold text-slate-600">
                       Desktop Double-Click Shortcut Created
@@ -1235,13 +1502,35 @@ export const OpenSetupWizard: React.FC = () => {
                   <p className="text-xs text-slate-600">
                     Anytime in the future, double-click <strong>KapitalWerk WPMS</strong> on your Desktop to start the local server and open WPMS directly in your browser.
                   </p>
-                  <a
-                    href={localUrl}
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#5628D9] px-5 py-2.5 font-['Open_Sans'] text-xs font-semibold text-white transition hover:bg-[#461EB8]"
-                  >
-                    <span>Launch Local KapitalWerk &amp; Continue Onboarding</span>
-                    <HugeiconsIcon icon={ArrowRight01Icon} size={14} strokeWidth={2} />
-                  </a>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {isElectronInstaller ? (
+                      <button
+                        type="button"
+                        onClick={() => void installerBridge?.openExternal(localUrl)}
+                        className="inline-flex items-center gap-2 rounded-lg bg-[#5628D9] px-5 py-2.5 font-['Open_Sans'] text-xs font-semibold text-white transition hover:bg-[#461EB8]"
+                      >
+                        <span>Launch Local KapitalWerk &amp; Continue Onboarding</span>
+                        <HugeiconsIcon icon={ArrowRight01Icon} size={14} strokeWidth={2} />
+                      </button>
+                    ) : (
+                      <a
+                        href={localUrl}
+                        className="inline-flex items-center gap-2 rounded-lg bg-[#5628D9] px-5 py-2.5 font-['Open_Sans'] text-xs font-semibold text-white transition hover:bg-[#461EB8]"
+                      >
+                        <span>Launch Local KapitalWerk &amp; Continue Onboarding</span>
+                        <HugeiconsIcon icon={ArrowRight01Icon} size={14} strokeWidth={2} />
+                      </a>
+                    )}
+                    {isElectronInstaller && (
+                      <button
+                        type="button"
+                        onClick={() => void installerBridge?.closeWindow()}
+                        className="rounded-lg border border-[#D4C6FB] bg-white px-4 py-2.5 text-xs font-semibold text-[#35168A] transition hover:bg-[#F4F0FF]"
+                      >
+                        Finish &amp; Close Installer
+                      </button>
+                    )}
+                  </div>
                 </div>
               )}
 

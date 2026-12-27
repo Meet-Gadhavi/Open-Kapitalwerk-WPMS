@@ -1,3 +1,6 @@
 import type { Connect } from 'vite';
 
-export function createSetupMiddleware(projectRoot: string): Connect.NextHandleFunction;
+export function createSetupMiddleware(
+  projectRootOrGetter: string | (() => string),
+  options?: { electronMode?: boolean }
+): Connect.NextHandleFunction;

@@ -77,26 +77,45 @@ const MainShell: React.FC = () => {
     }
   }, [showSplash, setupChecked, needsInfraSetup, authLoading, userProfile, needsOnboarding]);
 
-  if (!showSplash && needsInfraSetup) {
-    return <OpenSetupWizard />;
+  const ready = !authLoading && setupChecked;
+  const splashNode = showSplash ? (
+    <SplashScreen ready={ready} onDone={() => setShowSplash(false)} />
+  ) : null;
+
+  if (!ready) {
+    return <div className="min-h-screen bg-[#F8F6FF]">{splashNode}</div>;
   }
 
-  if (!showSplash && !userProfile) {
-    return <AuthPage />;
+  if (needsInfraSetup) {
+    return (
+      <>
+        <OpenSetupWizard />
+        {splashNode}
+      </>
+    );
   }
 
-  if (!showSplash && needsOnboarding) {
-    return <OnboardingPage />;
+  if (!userProfile) {
+    return (
+      <>
+        <AuthPage />
+        {splashNode}
+      </>
+    );
+  }
+
+  if (needsOnboarding) {
+    return (
+      <>
+        <OnboardingPage />
+        {splashNode}
+      </>
+    );
   }
 
   return (
     <div className="flex h-[100dvh] overflow-hidden bg-[#F8F6FF] pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-slate-900">
-      {showSplash && (
-        <SplashScreen
-          ready={!authLoading && setupChecked}
-          onDone={() => setShowSplash(false)}
-        />
-      )}
+      {splashNode}
       {/* Stationary sidebar toggle button — pinned to one pixel, only the sidebar moves */}
       <button
         type="button"
