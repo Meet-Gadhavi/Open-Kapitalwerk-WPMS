@@ -7,6 +7,7 @@
 **Open-Source Wallet & Portfolio Management System (WPMS)** von **appByme Developers**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-5628D9.svg)](./LICENSE)
+[![Live App](https://img.shields.io/badge/Live_App-Online_testen-5628D9?logo=cloudflare&logoColor=white)](https://kapitalwerk.appbyme.workers.dev)
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=0f172a)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
@@ -20,6 +21,62 @@
 </p>
 
 </div>
+
+---
+
+## Gehostete Live-App testen
+
+Möchten Sie **KapitalWerk | WPMS** direkt ohne lokale Installation ausprobieren?
+
+- **Offizielle Live-Vorschau:** **[https://kapitalwerk.appbyme.workers.dev](https://kapitalwerk.appbyme.workers.dev)**
+- Erstellen Sie Ihr eigenes privates Konto oder melden Sie sich an, um **Dashboard-Analysen**, **Dual Wallets**, **4-Stufen-Trade-Skalierung** und **geplante Assets & Verbindlichkeiten** live im Browser zu testen.
+
+---
+
+## Live-Vorschau & 15-Sekunden-Walkthrough
+
+<div align="center">
+  <img src="./public/vids/kapitalwerk-demo.gif" alt="Open-KapitalWerk | WPMS 15-Sekunden-Vorschau" width="100%" />
+</div>
+
+<details open>
+<summary><strong>UI-Screenshots — Dashboard, Dual Wallet, Portfolio, Accounts & Installer</strong></summary>
+<br />
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./public/previews/dashboard.png" alt="Dashboard-Analysen" width="100%" /><br />
+      <strong>Dashboard Analytics</strong> — Kapitalverteilung, G&V & Stufenauslastung
+    </td>
+    <td width="50%" align="center">
+      <img src="./public/previews/wallet.png" alt="Dual Wallet" width="100%" /><br />
+      <strong>Dual Wallet</strong> — Financial Wallet & Portfolio Wallet Buchungsjournal
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./public/previews/portfolio.png" alt="Portfolio 4-Stufen-Skalierung" width="100%" /><br />
+      <strong>Portfolio 4-Stufen-Skalierung</strong> — Gewichteter Durchschnitt & exakter Break-Even
+    </td>
+    <td width="50%" align="center">
+      <img src="./public/previews/accounts.png" alt="Accounts & Scheduler" width="100%" /><br />
+      <strong>Accounts & Scheduler</strong> — Wiederkehrende Assets/Verbindlichkeiten & Gewinn-Sync
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./public/previews/installer-splash.png" alt="Installer-Splash-Screen" width="100%" /><br />
+      <strong>Installer Splash</strong> — Gebrandeter Electron-Installer & Diamond-Loader
+    </td>
+    <td width="50%" align="center">
+      <img src="./public/previews/installer-wizard.png" alt="Setup-Assistent Infrastruktur" width="100%" /><br />
+      <strong>Setup-Assistent</strong> — Lokale Einrichtung (5 Schritte) oder Cloudflare Cloud (7 Schritte)
+    </td>
+  </tr>
+</table>
+
+</details>
 
 ---
 

@@ -7,6 +7,7 @@
 由 **appByme Developers** 开源的 **钱包与投资组合管理系统（WPMS）**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-5628D9.svg)](./LICENSE)
+[![Live App](https://img.shields.io/badge/在线体验-立即试用-5628D9?logo=cloudflare&logoColor=white)](https://kapitalwerk.appbyme.workers.dev)
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=0f172a)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
@@ -20,6 +21,62 @@
 </p>
 
 </div>
+
+---
+
+## 在线体验托管版本（Live Preview）
+
+想在本地下载或部署前先直接体验 **KapitalWerk | WPMS**？
+
+- **官方线上体验地址：** **[https://kapitalwerk.appbyme.workers.dev](https://kapitalwerk.appbyme.workers.dev)**
+- 您可以直接在浏览器中注册个人私有账号并登录，自由体验 **仪表盘分析**、**双钱包流水**、**4 步分批建仓计算** 与 **周期性资产/负债调度**。
+
+---
+
+## 实时界面预览与 15 秒演示
+
+<div align="center">
+  <img src="./public/vids/kapitalwerk-demo.gif" alt="Open-KapitalWerk | WPMS 15秒界面演示" width="100%" />
+</div>
+
+<details open>
+<summary><strong>核心界面截图 — 仪表盘、双钱包、投资组合、账户调度与安装向导</strong></summary>
+<br />
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./public/previews/dashboard.png" alt="仪表盘分析" width="100%" /><br />
+      <strong>仪表盘（Dashboard）</strong> — 资金分布、净收益与步骤资金占用分析
+    </td>
+    <td width="50%" align="center">
+      <img src="./public/previews/wallet.png" alt="双钱包系统" width="100%" /><br />
+      <strong>双钱包（Dual Wallet）</strong> — 资金钱包与投资组合钱包流水账本
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./public/previews/portfolio.png" alt="投资组合 4 步分批建仓" width="100%" /><br />
+      <strong>Portfolio 4 步建仓</strong> — 加权均价与扣费后精确保本价
+    </td>
+    <td width="50%" align="center">
+      <img src="./public/previews/accounts.png" alt="账户与周期调度" width="100%" /><br />
+      <strong>账户与调度（Accounts）</strong> — 周期性资产/负债与投资收益实时同步
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./public/previews/installer-splash.png" alt="Electron 安装器启动画面" width="100%" /><br />
+      <strong>安装器启动画面</strong> — KapitalWerk 品牌桌面安装器与 Diamond 加载动画
+    </td>
+    <td width="50%" align="center">
+      <img src="./public/previews/installer-wizard.png" alt="安装向导基础设施选择" width="100%" /><br />
+      <strong>安装向导</strong> — 本地工作站（5 步）或 Cloudflare 云端（7 步）部署
+    </td>
+  </tr>
+</table>
+
+</details>
 
 ---
 
