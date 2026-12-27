@@ -26,10 +26,10 @@
 
 ## Gehostete Live-App testen
 
-Möchten Sie **KapitalWerk | WPMS** direkt ohne lokale Installation ausprobieren?
+Möchten Sie **KapitalWerk | WPMS** zuerst ausprobieren, bevor Sie es lokal installieren?
 
-- **Offizielle Live-Vorschau:** **[https://kapitalwerk.appbyme.workers.dev](https://kapitalwerk.appbyme.workers.dev)**
-- Erstellen Sie Ihr eigenes privates Konto oder melden Sie sich an, um **Dashboard-Analysen**, **Dual Wallets**, **4-Stufen-Trade-Skalierung** und **geplante Assets & Verbindlichkeiten** live im Browser zu testen.
+- **Live-Vorschau:** **[https://kapitalwerk.appbyme.workers.dev](https://kapitalwerk.appbyme.workers.dev)**
+- Erstellen Sie ein eigenes Konto und testen Sie **Dashboard**, **Dual Wallets**, **4-Stufen-Trade-Skalierung** und **geplante Einnahmen & Ausgaben** direkt im Browser.
 
 ---
 
@@ -40,38 +40,38 @@ Möchten Sie **KapitalWerk | WPMS** direkt ohne lokale Installation ausprobieren
 </div>
 
 <details open>
-<summary><strong>UI-Screenshots — Dashboard, Dual Wallet, Portfolio, Accounts & Installer</strong></summary>
+<summary><strong>UI-Screenshots: Dashboard, Dual Wallet, Portfolio, Accounts & Installer</strong></summary>
 <br />
 
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="./public/previews/dashboard.png" alt="Dashboard-Analysen" width="100%" /><br />
-      <strong>Dashboard Analytics</strong> — Kapitalverteilung, G&V & Stufenauslastung
+      <img src="./public/previews/3.dashboard.png" alt="Dashboard-Analysen" width="100%" /><br />
+      <strong>Dashboard Analytics</strong>: Kapitalverteilung, G&V & Stufenauslastung
     </td>
     <td width="50%" align="center">
-      <img src="./public/previews/wallet.png" alt="Dual Wallet" width="100%" /><br />
-      <strong>Dual Wallet</strong> — Financial Wallet & Portfolio Wallet Buchungsjournal
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="./public/previews/portfolio.png" alt="Portfolio 4-Stufen-Skalierung" width="100%" /><br />
-      <strong>Portfolio 4-Stufen-Skalierung</strong> — Gewichteter Durchschnitt & exakter Break-Even
-    </td>
-    <td width="50%" align="center">
-      <img src="./public/previews/accounts.png" alt="Accounts & Scheduler" width="100%" /><br />
-      <strong>Accounts & Scheduler</strong> — Wiederkehrende Assets/Verbindlichkeiten & Gewinn-Sync
+      <img src="./public/previews/4.wallet.png" alt="Dual Wallet" width="100%" /><br />
+      <strong>Dual Wallet</strong>: Financial Wallet & Portfolio Wallet Buchungsjournal
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="./public/previews/installer-splash.png" alt="Installer-Splash-Screen" width="100%" /><br />
-      <strong>Installer Splash</strong> — Gebrandeter Electron-Installer & Diamond-Loader
+      <img src="./public/previews/6.portfolio.png" alt="Portfolio 4-Stufen-Skalierung" width="100%" /><br />
+      <strong>Portfolio 4-Stufen-Skalierung</strong>: Gewichteter Durchschnitt & exakter Break-Even
     </td>
     <td width="50%" align="center">
-      <img src="./public/previews/installer-wizard.png" alt="Setup-Assistent Infrastruktur" width="100%" /><br />
-      <strong>Setup-Assistent</strong> — Lokale Einrichtung (5 Schritte) oder Cloudflare Cloud (7 Schritte)
+      <img src="./public/previews/5.accounts.png" alt="Accounts & Scheduler" width="100%" /><br />
+      <strong>Accounts & Scheduler</strong>: Wiederkehrende Assets/Verbindlichkeiten & Gewinn-Sync
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./public/previews/1.installer-splash.png" alt="Installer-Splash-Screen" width="100%" /><br />
+      <strong>Installer Splash</strong>: KapitalWerk Desktop-Installer mit Diamond-Loader
+    </td>
+    <td width="50%" align="center">
+      <img src="./public/previews/2.installer-wizard.png" alt="Setup-Assistent Infrastruktur" width="100%" /><br />
+      <strong>Setup-Assistent</strong>: Lokale Einrichtung (5 Schritte) oder Cloudflare Cloud (7 Schritte)
     </td>
   </tr>
 </table>
@@ -82,22 +82,22 @@ Möchten Sie **KapitalWerk | WPMS** direkt ohne lokale Installation ausprobieren
 
 ## Überblick
 
-**Open-KapitalWerk | WPMS** ist ein kostenloses, quelloffenes und selbst-hostbares **Wallet & Portfolio Management System**, das persönliche Cashflow-Verwaltung, Dual-Wallet-Kapitalallokation, wiederkehrende Vermögenswerte/Verbindlichkeiten und diszipliniertes mehrstufiges Trade-Sizing in einem zentralen Arbeitsbereich vereint.
+**Open-KapitalWerk | WPMS** ist ein kostenloses Open-Source-Tool für **Wallet- und Portfolio-Verwaltung**, das man selbst hosten kann. Es vereint täglichen Cashflow, Transfers zwischen zwei Wallets, wiederkehrende Zahlungen und stufenweises Nachkaufen bei Trades in einer App.
 
-Betreiben Sie es **100 % lokal** auf Ihrem Rechner (mit automatisch eingerichtetem SQLite/D1 und Desktop-Verknüpfung) oder stellen Sie es direkt über den integrierten Setup-Assistenten auf **Ihrem eigenen Cloudflare Workers + D1 Account** bereit — **ohne hartcodierte Schlüssel** und **komplett ohne Telemetrie**.
+Man kann es **komplett lokal** auf dem eigenen PC mit lokaler SQLite/D1-Datenbank und Desktop-Verknüpfung starten oder über den Setup-Assistenten kostenlos auf dem **eigenen Cloudflare Workers + D1 Account** betreiben. Ohne feste API-Keys im Code und komplett ohne Tracking.
 
 ---
 
 ## Welche Probleme die App löst
 
-1. **Getrennte Sicht auf Cashflow und Trading-Kapital**
-   Die meisten Portfolio-Tracker ignorieren die Herkunft des Kapitals, während Haushaltsbücher keine aktiven Positionsaufbauten abbilden. WPMS verbindet Ihr **Financial Wallet** (Einnahmen, Ausgaben, wiederkehrende Buchungen) direkt mit Ihrem **Portfolio Wallet** (investiertes Kapital und realisierte Gewinne).
-2. **Undiszipliniertes Nachkaufen & übersehene Gebühren**
-   Statt manueller Excel-Schätzungen erzwingt jeder Trade strukturierte Kaufstufen, eine `Hold`-Status-Freigabe, dynamische gewichtete Durchschnittspreise und **exakte Break-Even-Kurse** inklusive Kauf- und Verkaufsgebühren (`%` oder Fixbetrag).
-3. **Verpasste Daueraufträge & intransparente Änderungen**
-   Geplante Assets (Gehalt, Dividenden, Miete) und Verbindlichkeiten (Raten, Abos, Rechnungen) werden automatisch verbucht, senden **8-Stunden-Vorab-Erinnerungen** + **Ausführungsbestätigungen** (E-Mail & PWA-Push) und protokollieren jede Bearbeitung im Änderungs-Audit-Log.
-4. **Vermischte Kontodaten & SaaS-Datenschutzrisiken**
-   Jeder Workspace trennt Währungen, Stufengewichte, Gebühren, Wallets und Konten sauber voneinander und speichert alle Daten pro Benutzer ausschließlich **lokal** oder in **Ihrer eigenen Cloudflare D1-Datenbank**.
+1. **Cashflow und Trading laufen oft getrennt**
+   Normale Portfolio-Tracker wissen nicht, woher das Kapital kommt, und Haushaltsbücher zeigen keine gestaffelten Aktienkäufe. WPMS verbindet das **Financial Wallet** (Einnahmen, Ausgaben, feste Zahlungen) direkt mit dem **Portfolio Wallet** (Trading-Kapital und realisierte Gewinne).
+2. **Schätzen statt Rechnen beim Nachkaufen**
+   Anstatt Formeln in Excel zu pflegen, erzwingt jeder Trade klare Kaufstufen, sperrt diese bis zum Status `Hold`, berechnet automatisch den gewichteten Durchschnittskurs und zeigt den **exakten Break-Even-Preis** inklusive Kauf- und Verkaufsgebühren (`%` oder Fixbetrag).
+3. **Vergessene Daueraufträge & fehlende Historie**
+   Geplante Assets (Gehalt, Dividenden, Miete) und Verbindlichkeiten (Raten, Abos, Rechnungen) buchen automatisch zum Termin, schicken **8 Stunden vorher eine Erinnerung** plus eine **Bestätigung nach Ausführung** (E-Mail & PWA-Push) und speichern zu jedem Eintrag die Änderungshistorie.
+4. **Vermischte Daten & Cloud-Zwang**
+   Jeder Workspace hält Währungen, Stufenprozente, Gebühren, Wallets und Trades sauber pro Benutzer getrennt, entweder direkt auf **Ihrem** PC oder in **Ihrer eigenen Cloudflare D1-Datenbank**.
 
 ---
 
@@ -109,21 +109,21 @@ Betreiben Sie es **100 % lokal** auf Ihrem Rechner (mit automatisch eingerichtet
   <img src="./public/Gemini_Generated_Image_d2d014cba474b4f7.png" alt="Dual-Wallet Capital Flow Diagram" width="100%" />
 </div>
 
-- **Financial Wallet:** Ihr primäres Bargeld- und Cashflow-Konto. Einzahlungen, geplante Asset-Gutschriften und Abbuchungen für Verbindlichkeiten aktualisieren diesen Saldo automatisch.
-- **Portfolio Wallet:** Dedizierter Kapitalpool für Investments. Vor der Zuweisung an einen Trade muss Kapital zuerst vom **Financial Wallet** in das **Portfolio Wallet** transferiert werden.
-- **Gewinnauszahlungen:** Auszahlungen vom **Portfolio Wallet** fließen zurück ins **Financial Wallet** und werden automatisch als realisierte Einnahme unter **Accounts -> Assets** erfasst.
+- **Financial Wallet:** Ihr Hauptkonto für Bargeld und laufenden Cashflow. Einzahlungen, geplante Gutschriften und Abbuchungen ändern diesen Stand direkt.
+- **Portfolio Wallet:** Ihr separates Budget für Investments. Bevor Kapital in einen Trade geht, verschiebt man es vom **Financial Wallet** ins **Portfolio Wallet**.
+- **Gewinnauszahlungen:** Auszahlungen aus dem **Portfolio Wallet** gehen zurück ins **Financial Wallet** und erscheinen automatisch als Einnahme unter **Accounts -> Assets**.
 
 ### 2. Mehrstufiges Trade-Sizing & Gebühren-Engine
 
 <div align="center">
-  <img src="./public/Gemini_Generated_Image_8012166927a8de91.png" alt="Deterministic Trade Math (Per Row)" width="100%" />
+  <img src="./public/Gemini_Generated_Image_8012166927a8de91.png" alt="Trade Math Per Row" width="100%" />
 </div>
 
-Jeder Trade im Bereich **Portfolio** folgt einer deterministischen Berechnung pro Zeile:
-- **Voreingestellte 4-Stufen-Skalierung (anpassbar):** Standardgewichtung `[10 %, 20 %, 30 %, 40 %]` bei Kursrückgängen von `[0 %, -7 %, -15 %, -25 %]` ausgehend vom Einstiegspreis $P_1$ — plus beliebig viele eigene Kauf- und Verkaufsstufen.
-- **Status-Schutz (`Hold`):** Kaufstufen bleiben gesperrt, bis der Trade-Status bewusst auf **`Hold`** gesetzt wird.
-- **Live-Durchschnitt & exakter Break-Even:** Beim Abhaken mehrerer Kaufstufen berechnet WPMS automatisch das gesamte eingesetzte Kapital, die gehaltenen Anteile, den gewichteten Durchschnittskurs sowie den exakten Brutto-Break-Even inklusive **Kauf- und Verkaufsgebühren**.
-- **Sichere Kapitalfreigabe:** Beim Verkaufen, Löschen oder Zurücksetzen nicht ausgeführter Trades fließt zugewiesenes Kapital sauber zurück ins **Portfolio Wallet**.
+Jede Zeile im **Portfolio** rechnet automatisch mit klaren Regeln:
+- **4-Stufen-Skalierung (anpassbar):** Standardverteilung `[10 %, 20 %, 30 %, 40 %]` bei Kursrückgängen um `[0 %, -7 %, -15 %, -25 %]` ab Einstiegspreis $P_1$, plus beliebig viele eigene Kauf- und Verkaufsstufen.
+- **Status-Schutz (`Hold`):** Kaufstufen bleiben gesperrt, bis der Status bewusst auf **`Hold`** gestellt wird.
+- **Live-Durchschnitt & exakter Break-Even:** Sobald Stufen abgehakt werden, rechnet WPMS eingesetztes Kapital, Anteile, gewichteten Durchschnittskurs und den genauen Break-Even inklusive **Kauf- und Verkaufsgebühren** aus.
+- **Saubere Kapitalfreigabe:** Beim Verkaufen, Löschen oder Zurücksetzen fließt nicht genutztes Kapital direkt ins **Portfolio Wallet** zurück.
 
 ### 3. Automatisierter Cashflow-Scheduler & Benachrichtigungen
 
@@ -135,11 +135,11 @@ Jeder Trade im Bereich **Portfolio** folgt einer deterministischen Berechnung pr
   <img src="./public/Gemini_Generated_Image_db7acf866d425c5a%20(1).png" alt="Two-Stage Alert & Notification Flow" width="100%" />
 </div>
 
-- Läuft lokal in der Browser-Sitzung sowie global alle 15 Minuten (`*/15 * * * *`) auf Cloudflare Workers (`worker/index.ts`).
-- Unterstützt **Daily** (täglich), **Weekly** (wöchentlich), **Monthly** (monatlich), **Half-Yearly (6M)** und **Yearly** (jährlich) mit exakter Datums- und Uhrzeitwahl.
-- Bei aktivierten Benachrichtigungen werden **zwei Alarme** ausgelöst:
-  1. **8-Stunden-Vorab-Erinnerung** vor Gutschrift oder Abbuchung.
-  2. **Ausführungsbestätigung** nach Verbuchung — zugestellt per gebrandeter **Brevo / Mailjet** HTML-E-Mail und/oder **VAPID Web Push** (auch bei geschlossener PWA).
+- Prüft Termine lokal bei geöffneter App und auf Cloudflare Workers (`worker/index.ts`) per Cronjob alle 15 Minuten (`*/15 * * * *`).
+- Unterstützt **Daily** (täglich), **Weekly** (wöchentlich), **Monthly** (monatlich), **Half-Yearly (6M)** und **Yearly** (jährlich) mit genauer Datums- und Zeitwahl.
+- Wenn Benachrichtigungen aktiv sind, gibt es **zwei Meldungen**:
+  1. **8-Stunden-Vorab-Erinnerung** vor der Buchung.
+  2. **Ausführungsbestätigung** nach der Buchung per **Brevo / Mailjet** HTML-E-Mail und/oder **VAPID Web Push** (auch wenn die PWA geschlossen ist).
 
 ### 4. Authentifizierung & Workspace-Isolation
 
@@ -147,22 +147,22 @@ Jeder Trade im Bereich **Portfolio** folgt einer deterministischen Berechnung pr
   <img src="./public/Gemini_Generated_Image_576112afc674e92c.png" alt="Authentication & Workspace Isolation" width="100%" />
 </div>
 
-- Benutzerkonten (`0002_auth_users.sql`) mit **PBKDF2-Passwort-Hashing** und `HttpOnly`-Session-Cookies (`kw_session`).
-- Jeder Nutzer kann beliebig viele vollständig isolierte **Workspaces** mit eigenen Währungen (`$`, `₹`, `€`, `£`, `¥`), Stufengewichten, Gebührenmodellen, Wallets, Konten und Trade-Tabellen verwalten.
+- Eigene Benutzerkonten (`0002_auth_users.sql`) mit **PBKDF2-Passwort-Hashing** und `HttpOnly`-Session-Cookies (`kw_session`).
+- Jeder Nutzer kann beliebig viele getrennte **Workspaces** mit eigener Währung (`$`, `₹`, `€`, `£`, `¥`), eigenen Stufengewichten, Gebühren, Wallets, Konten und Trades anlegen.
 
 ---
 
 ## Seiten- & Funktionsübersicht
 
-| Seite | Zweck & wichtigste Funktionen |
+| Seite | Zweck & Funktionen |
 | :--- | :--- |
-| **Setup-Assistent** *(Erststart)* | Adaptiver Installer (**Infrastrukturwahl**: 5 Schritte Lokal oder 7 Schritte Cloudflare) für Danksagung, Rechtliches (Akkordeons), E-Mail/Push sowie automatische lokale Einrichtung oder Cloudflare Workers + D1 Deployment. |
-| **Auth & Onboarding** | Privater `Registrieren` / `Anmelden`-Screen mit anschließender schrittweiser Workspace-Einrichtung (Profil, Icon, Währung, optionales Startguthaben). |
-| **Dashboard** | KPI-Übersichtskarten, **Kumulativer Nettogewinn** (Flächendiagramm), **Realisierter G&V je Trade** und **Kapitalauslastung der Kaufstufen** für `Hold`-Trades. |
-| **Wallet** | Zwei Unterbereiche (**Financial Wallet** & **Portfolio Wallet**) mit Datenschutz-Schalter (`•` verbergen/anzeigen), Direkteinzahlung (`+`), Transfers, Auszahlungen sowie filterbarem Buchungsjournal mit Bearbeitungs- und Audit-Historie. |
-| **Accounts** | Verwaltung wiederkehrender und einmaliger **Assets** und **Verbindlichkeiten**, Live-Karte für **Investment-Gewinne**, Zeitraumfilter (`All`, `Daily`, `Weekly`, `Monthly`, `6M`, `Yearly`), Alarm-Schalter und Änderungs-Log (`i`). |
-| **Portfolio** | Strukturierte Trade-Tabelle mit Statusverwaltung, aufklappbaren Kauf-/Verkaufsstufen, benutzerdefinierten Stufen, Live-Durchschnittswerten, Break-Even-Rechner und Formel-Ansicht. |
-| **Settings** | Anpassung von Workspace-Name, Icon, Währung, 4-Stufen-Prozentsätzen und Kauf-/Verkaufsgebühren (`%` oder Fixbetrag); Benutzerprofil (Name, E-Mail, Passwort ändern); Hold-to-Logout sowie bereichsweises Zurücksetzen oder endgültige Kontolöschung. |
+| **Setup-Assistent** *(Erststart)* | Führt durch die **Infrastrukturwahl** (5 Schritte Lokal oder 7 Schritte Cloudflare), Credits & Rechtliches, E-Mail/Push-Daten und übernimmt das lokale Setup oder das Deployment auf Cloudflare Workers + D1. |
+| **Auth & Onboarding** | Geschützte Anmeldung und Registrierung, danach Schritt-für-Schritt-Einrichtung des ersten Workspace (Name, Icon, Währung, optionales Startguthaben). |
+| **Dashboard** | KPI-Karten, **Kumulativer Nettogewinn** als Verlaufsdiagramm, **Realisierter G&V je Trade** und **Stufenauslastung** laufender `Hold`-Trades. |
+| **Wallet** | Getrennte Ansicht für **Financial Wallet** & **Portfolio Wallet**, Sichtschutz-Schalter (`•`), Einzahlung (`+`), Transfers, Auszahlungen und filterbares Journal mit Bearbeitungs- und Verlaufsansicht. |
+| **Accounts** | Verwaltung geplanter und einmaliger **Assets** und **Verbindlichkeiten**, Live-Abgleich der **Investment-Gewinne**, Zeitraumfilter (`All`, `Daily`, `Weekly`, `Monthly`, `6M`, `Yearly`), Alarm-Schalter und Änderungsverlauf (`i`). |
+| **Portfolio** | Trade-Tabelle mit Statusverwaltung, aufklappbaren Kauf-/Verkaufsstufen, eigenen Stufen, Live-Durchschnittswerten, Break-Even-Rechner und Formelansicht. |
+| **Settings** | Anpassung von Workspace-Name, Icon, Währung, 4-Stufen-Prozentsätzen und Gebühren (`%` oder Fixbetrag); Profilverwaltung (Name, E-Mail, Passwort); Hold-to-Logout; bereichsweises Zurücksetzen oder Kontolöschung. |
 
 ---
 
@@ -173,11 +173,11 @@ Jeder Trade im Bereich **Portfolio** folgt einer deterministischen Berechnung pr
 
 ### Interaktiven Installer starten
 
-#### Windows (Empfohlen — Eigenständiger `.exe`-Installer)
-1. Laden Sie **`Open-KapitalWerk-WPMS-Setup.exe`** direkt aus den **[GitHub Releases](../../releases/latest)** herunter.
-2. Starten Sie **`Open-KapitalWerk-WPMS-Setup.exe`** per Doppelklick und durchlaufen Sie das gesamte Onboarding direkt im KapitalWerk-Installerfenster — ohne Terminalbefehle:
-   - Wählen Sie Ihren **Installationsordner** sowie die Paketquelle (**integriertes Offline-Paket** in der `.exe` oder **Clone via GitHub**).
-   - Wählen Sie direkt im Onboarding zwischen **Lokaler Workstation (`5 Schritte`, `localhost:8787` + Desktop-Verknüpfung)** und **Cloudflare Cloud Setup (`7 Schritte`, `*.workers.dev` + D1)**.
+#### Windows (Empfohlen: Eigenständiger `.exe`-Installer)
+1. Laden Sie **`Open-KapitalWerk-WPMS-Setup.exe`** aus den **[GitHub Releases](../../releases/latest)** herunter.
+2. Doppelklicken Sie auf **`Open-KapitalWerk-WPMS-Setup.exe`** und schließen Sie das komplette Onboarding direkt im Installer-Fenster ab (ohne Terminalbefehle):
+   - Wählen Sie Ihren **Installationsordner** und die Quelle (**integriertes Offline-Paket** in der `.exe` oder **Clone via GitHub**).
+   - Wählen Sie im Onboarding direkt zwischen **Lokaler Workstation (`5 Schritte`, `localhost:8787` + Desktop-Verknüpfung)** und **Cloudflare Cloud Setup (`7 Schritte`, `*.workers.dev` + D1)**.
 
 #### macOS / Linux (Aus dem Quellcode)
 ```bash
@@ -185,20 +185,20 @@ npm install
 npm run dev -- --open
 ```
 
-Der Setup-Assistent startet im Windows-`.exe`-Installer (bzw. unter `http://localhost:5173/` auf macOS/Linux) und führt durch folgende Schritte:
-1. **Infrastruktur wählen** — **Lokale Workstation (5 Schritte)** (kein Cloud-Konto nötig) oder **Cloudflare Cloud-Infrastruktur (7 Schritte)**.
-2. **Credits & Rechtliches** — Danksagung an **appByme Developers** ([Unterstützen](https://apps-by-me.netlify.app/cookie)) sowie aufklappbare Abschnitte für MIT-Lizenz, Haftungsausschluss und Zero-Telemetry-Datenschutzrichtlinie.
-3. **E-Mail- & Push-Benachrichtigungen *(Optional)*** — Optionale Eingabe von Brevo / Mailjet & Web-Push-Daten oder Überspringen (falls kein E-Mail-Anbieter eingetragen wird, weist die App deutlich darauf hin, dass nur Browser-/PWA-Mitteilungen gesendet werden).
-4. **Lokales Setup oder Cloudflare Deployment** —
-   - **Lokaler Modus:** Baut das Frontend, führt lokale SQLite/D1-Migrationen aus, erstellt die Desktop-Verknüpfung **KapitalWerk WPMS**, registriert den Eintrag unter Windows *Installierte Apps* und startet `http://localhost:8787`.
-   - **Cloudflare-Modus:** Deployed den Worker, erstellt/migriert die Remote-D1-Datenbank, lädt Secrets hoch und öffnet Ihre Live-URL (`*.workers.dev`).
+Der Setup-Assistent startet im Windows-`.exe`-Installer (bzw. unter `http://localhost:5173/` auf macOS/Linux) und führt durch diese Punkte:
+1. **Infrastruktur wählen:** **Lokale Workstation (5 Schritte)** (ohne Cloud-Konto) oder **Cloudflare Cloud-Infrastruktur (7 Schritte)**.
+2. **Credits & Rechtliches:** Danksagung an **appByme Developers** ([Unterstützen](https://apps-by-me.netlify.app/cookie)) sowie aufklappbare Hinweise zu MIT-Lizenz, Haftungsausschluss und Zero-Telemetry-Datenschutz.
+3. **E-Mail- & Push-Benachrichtigungen *(Optional)*:** Optionale Eingabe von Brevo / Mailjet & Web-Push-Daten oder Überspringen (falls kein E-Mail-Anbieter hinterlegt ist, weist die App darauf hin, dass nur Browser-/PWA-Mitteilungen gesendet werden).
+4. **Lokales Setup oder Cloudflare Deployment:**
+   - **Lokaler Modus:** Baut das Frontend, führt lokale SQLite/D1-Migrationen aus, erstellt die Desktop-Verknüpfung **KapitalWerk WPMS**, registriert die App unter Windows *Installierte Apps* und startet `http://localhost:8787`.
+   - **Cloudflare-Modus:** Deployed den Worker, richtet die Remote-D1-Datenbank ein, lädt Secrets hoch und öffnet Ihre Live-URL (`*.workers.dev`).
 
 ---
 
 ## Tech-Stack & Projektstruktur
 
 - **Frontend:** React 19, TypeScript, Tailwind CSS v4, Vite, Recharts, Hugeicons
-- **Backend / Edge Runtime:** Cloudflare Workers (`worker/index.ts`) + Cloudflare D1 (`migrations/0001`–`0004`)
+- **Backend / Edge Runtime:** Cloudflare Workers (`worker/index.ts`) + Cloudflare D1 (`migrations/0001` bis `0004`)
 - **PWA:** Service Worker (`public/sw.js`), Web App Manifest (`public/manifest.webmanifest`), iOS- & Android-Installationshinweise
 - **Desktop-Installer & Setup-Engine:** Electron-Installer (`installer/`) + Vite-Middleware (`scripts/setup-engine.mjs`)
 
@@ -207,7 +207,7 @@ Open-Kapitalwerk-WPMS/
 ├── migrations/                  # Cloudflare D1 SQL-Schemas (Portfolio, Auth, Logs, Push)
 ├── installer/                   # Quellcode & Build-Skript für den Windows Electron-Installer
 ├── public/                      # Logos, Diagramme, PWA-Icons, Manifest, Service Worker
-├── scripts/setup-engine.mjs     # Automatisierte Setup-Engine für Lokal & Cloudflare Workers/D1
+├── scripts/setup-engine.mjs     # Setup-Engine für Lokal & Cloudflare Workers/D1
 ├── src/
 │   ├── components/              # Dashboard, Wallet, Accounts, Portfolio, Settings, Wizards
 │   ├── context/                 # PmsContext, RightPanelContext, DialogContext, ToastContext
@@ -223,11 +223,11 @@ Open-Kapitalwerk-WPMS/
 ## Deinstallieren, Zurücksetzen & Daten löschen
 
 1. **Lokale Windows-Installation & Verknüpfung entfernen**
-   - Öffnen Sie **Windows-Einstellungen → Apps → Installierte Apps** und wählen Sie **Open-KapitalWerk | WPMS → Deinstallieren**, **oder**
+   - Öffnen Sie **Windows-Einstellungen -> Apps -> Installierte Apps** und wählen Sie **Open-KapitalWerk | WPMS -> Deinstallieren**, oder
    - starten Sie **`Uninstall-KapitalWerk.bat`** im Projektordner.
    - Dadurch wird der lokale Server auf Port `8787` beendet, die Desktop-Verknüpfung (`KapitalWerk WPMS.lnk`) gelöscht, `.wrangler/`, `.setup-state.json`, `.setup-secrets.json`, `.dev.vars` sowie Startskripte entfernt und der Windows-App-Eintrag deregistriert. Danach können Sie den Ordner löschen.
 2. **Kontodaten in der App löschen**
-   - Über **Settings → Clear Data** (bereichsweises Zurücksetzen) oder **Settings → User Profile → Delete Account Permanently**.
+   - Über **Settings -> Clear Data** (bereichsweises Zurücksetzen) oder **Settings -> User Profile -> Delete Account Permanently**.
 3. **Cloudflare-Deployment entfernen**
    - Löschen Sie Worker und D1-Datenbank im Cloudflare-Dashboard oder per CLI mit `npx wrangler delete` und `npx wrangler d1 delete kapitalwerk-pms-db`.
 
@@ -236,7 +236,7 @@ Open-Kapitalwerk-WPMS/
 ## Sicherheit & Datenschutz
 
 - **Keine Secrets im Repository:** `.dev.vars`, `.setup-secrets.json`, `.setup-state.json` und `start-local.bat` sind per [.gitignore](./.gitignore) ausgeschlossen.
-- **Zero Telemetry:** Alle Trades, Salden, API-Tokens und Passwort-Hashes verbleiben ausschließlich lokal oder in Ihrem eigenen Cloudflare-Konto.
+- **Zero Telemetry:** Alle Trades, Salden, API-Tokens und Passwort-Hashes bleiben lokal auf Ihrem Gerät oder in Ihrem eigenen Cloudflare-Konto.
 
 ---
 
@@ -244,7 +244,7 @@ Open-Kapitalwerk-WPMS/
 
 Entwickelt und als Open Source veröffentlicht von **appByme Developers**.
 
-Wenn Ihnen Open-KapitalWerk | WPMS bei der Finanz- und Portfolio-Verwaltung hilft, freuen wir uns über Ihre Unterstützung:
+Wenn Ihnen Open-KapitalWerk | WPMS beim Verwalten Ihrer Finanzen hilft, freuen wir uns über Ihre Unterstützung:
 - **[appByme Developers unterstützen](https://apps-by-me.netlify.app/cookie)**
 
 ---
@@ -254,14 +254,15 @@ Wenn Ihnen Open-KapitalWerk | WPMS bei der Finanz- und Portfolio-Verwaltung hilf
 <table width="100%">
   <tr>
     <td width="75%" valign="middle">
-      <h3>Unterstützt von Google, Antigravity IDE &amp; Gemini (Helium &amp; Hydrogen)</h3>
+      <h3>Gebaut mit Google, Antigravity IDE, Gemini (Helium &amp; Hydrogen) &amp; Cloudflare</h3>
       <p>
-        Ein herzliches Shoutout &amp; besonderes Dankeschön an <strong>Google</strong>, <strong>Antigravity</strong> und <strong>Gemini</strong> für die nahtlose Unterstützung beim Bau von <strong>Open-KapitalWerk | WPMS</strong> — in Kombination aus <strong>klassischem Hand-Coding</strong> und <strong>Antigravity</strong> als unserer <strong>IDE und unserem Coding Agent</strong> für <strong>Brainstorming, Entwicklung und End-to-End-Testing</strong>, angetrieben von den Modellen <strong>Helium</strong> und <strong>Hydrogen</strong> auf den Stufen <strong>High–ExtraHigh</strong>.
+        Ein großes Shoutout &amp; Dankeschön an <strong>Google</strong>, <strong>Antigravity</strong>, <strong>Gemini</strong> und <strong>Cloudflare</strong>. Wir haben <strong>Open-KapitalWerk | WPMS</strong> mit <strong>klassischem Hand-Coding</strong> gebaut und dabei <strong>Antigravity</strong> als unsere <strong>IDE und unseren Coding Agent</strong> für <strong>Brainstorming, Entwicklung und Testing</strong> genutzt, angetrieben von den Modellen <strong>Helium</strong> und <strong>Hydrogen</strong> auf <strong>High bis ExtraHigh</strong>. Ein riesiges Danke geht auch an <strong>Cloudflare</strong> für das <strong>kostenlose Hosting und die kostenlose Datenbank</strong> mit Workers und D1.
       </p>
       <ul>
-        <li><strong>Antigravity (IDE &amp; Coding Agent)</strong> — Eingesetzt für Architektur-Brainstorming, Entwicklung neben klassischem Hand-Coding, interaktives Browser-Testing, Edge-Debugging und Installer-Workflows</li>
-        <li><strong>Gemini (Helium &amp; Hydrogen — High bis ExtraHigh)</strong> — KI-gestütztes Engineering, Validierung von Break-even- &amp; Stufen-Formeln, Mehrsprachigkeit und kontinuierliche Fehleranalyse</li>
-        <li><strong>Google</strong> — Cloud- &amp; Web-Plattform-Ökosystem, PWA-Standards und KI-Entwicklerinfrastruktur</li>
+        <li><strong>Antigravity (IDE &amp; Coding Agent):</strong> Zusammen mit klassischem Hand-Coding für Brainstorming, Feature-Entwicklung, Browser-Tests, Bugfixes und den Electron-Installer genutzt.</li>
+        <li><strong>Gemini (Helium &amp; Hydrogen auf High / ExtraHigh):</strong> Half bei der Prüfung der Trade-Mathematik, beim Lösen schwieriger Fehler und bei den Übersetzungen.</li>
+        <li><strong>Cloudflare (Kostenloses Hosting &amp; Datenbank):</strong> Stellt kostenloses Serverless-Hosting über Cloudflare Workers und kostenlosen SQL-Speicher mit Cloudflare D1 bereit.</li>
+        <li><strong>Google:</strong> Liefert die Web- und PWA-Plattform sowie die KI-Entwicklerbasis hinter diesen Tools.</li>
       </ul>
     </td>
     <td width="25%" align="center" valign="middle">
@@ -271,8 +272,10 @@ Wenn Ihnen Open-KapitalWerk | WPMS bei der Finanz- und Portfolio-Verwaltung hilf
         <img src="./public/shoutouts/antigravity-circle.png" alt="Antigravity" width="68" />
         <br /><br />
         <img src="./public/shoutouts/gemini-circle.png" alt="Gemini" width="68" />
+        &nbsp;
+        <img src="./public/shoutouts/cloudflare-circle.png" alt="Cloudflare" width="68" />
       </p>
-      <sub><b>Google &bull; Antigravity &bull; Gemini</b></sub>
+      <sub><b>Google &bull; Antigravity &bull; Gemini &bull; Cloudflare</b></sub>
     </td>
   </tr>
 </table>
@@ -281,4 +284,4 @@ Wenn Ihnen Open-KapitalWerk | WPMS bei der Finanz- und Portfolio-Verwaltung hilf
 
 ## Lizenz
 
-Veröffentlicht unter der **[MIT-Lizenz](./LICENSE)** — Copyright (c) 2026 appByme Developers.
+Veröffentlicht unter der **[MIT-Lizenz](./LICENSE)** (Copyright 2026 appByme Developers).
