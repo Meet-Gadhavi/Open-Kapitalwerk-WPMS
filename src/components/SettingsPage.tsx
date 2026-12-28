@@ -14,6 +14,7 @@ import { usePms } from '../context/PmsContext';
 import { useDialog } from '../context/DialogContext';
 import { useToast } from '../context/ToastContext';
 import { CustomSelect } from './CustomSelect';
+import { McpConnectionsSection } from './McpConnectionsSection';
 import { PortfolioIconPicker } from './PortfolioIconPicker';
 
 const CURRENCIES = [
@@ -524,7 +525,10 @@ export const SettingsPage: React.FC = () => {
           </div>
         </section>
 
-        {/* Section 5: User Profile & Account Security */}
+        {/* Section 5: AI & MCP Connections */}
+        <McpConnectionsSection />
+
+        {/* Section 6: User Profile & Account Security */}
         <section className="rounded-xl border border-[#E6DEFF] bg-white p-5 shadow-2xs space-y-4 lg:col-span-2">
           <div className="flex items-center gap-2.5 border-b border-[#F4F0FF] pb-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F4F0FF] text-[#5628D9]">

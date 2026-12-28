@@ -8,6 +8,10 @@ import type {
   PortfolioParams,
   PortfolioRowInput,
   PortfolioTotals,
+  PortfolioTransfer,
+  PortfolioWithdrawal,
+  WalletEntry,
+  WalletSummary,
 } from '../types/pms';
 
 export const DEFAULT_PORTFOLIO_PARAMS: PortfolioParams = {
@@ -235,7 +239,7 @@ export function computePortfolioTotals(
     if (row.boughtValue > 0 || row.sellAmountValue > 0 || row.ticker.trim() !== '') {
       activeTradesCount++;
     }
-    const hasSell = row.sellAmount !== null && Number.isFinite(row.sellAmount) && row.sellAmount > 0;
+    const hasSell = row.status === 'sold' && row.sellAmountValue > 0;
     totalBoughtValue += row.boughtValue;
     totalBuyCharges += row.buyCharges;
     totalSellCharges += row.sellCharges;
@@ -261,6 +265,124 @@ export function computePortfolioTotals(
     totalNetProfit,
     activeTradesCount,
     roiPercent,
+  };
+}
+
+/**
+ * Computes Financial Wallet & Portfolio Wallet metrics for a single active workspace.
+ */
+export function computeWalletSummary(opts: {
+  portfolio?: Pick<Portfolio, 'rows' | 'params'> | null;
+  walletEntries: WalletEntry[];
+  portfolioTransfers: PortfolioTransfer[];
+  portfolioWithdrawals: PortfolioWithdrawal[];
+  assets: AssetItem[];
+  liabilities: LiabilityItem[];
+}): WalletSummary {
+  const {
+    portfolio,
+    walletEntries,
+    portfolioTransfers,
+    portfolioWithdrawals,
+    assets,
+    liabilities,
+  } = opts;
+
+  let manualDeposits = 0;
+  let manualWithdrawals = 0;
+  for (const w of walletEntries) {
+    if (w.type === 'deposit') manualDeposits += w.amount;
+    else manualWithdrawals += w.amount;
+  }
+  const manualNet = manualDeposits - manualWithdrawals;
+
+  const assetsCredited = assets.reduce(
+    (sum, a) => sum + a.amount * a.occurrencesCount,
+    0
+  );
+  const liabilitiesDebited = liabilities.reduce(
+    (sum, l) => sum + l.amount * l.occurrencesCount,
+    0
+  );
+
+  let portfolioAllocated = 0;
+  let assignedInOpenTrades = 0;
+  let returnedFromSoldTrades = 0;
+  let portfolioDeployed = 0;
+  let portfolioProceeds = 0;
+  let portfolioTotalProfits = 0;
+  let portfolioWalletEarned = 0;
+
+  if (portfolio) {
+    const activeRows = computePortfolioRows(portfolio.rows, portfolio.params);
+    for (const r of activeRows) {
+      const isSold = r.status === 'sold';
+      portfolioDeployed += r.boughtValue + r.buyCharges;
+      if (isSold && r.sellAmountValue > 0) {
+        portfolioProceeds += r.sellAmountValue - r.sellCharges;
+        portfolioTotalProfits += r.netProfit;
+      }
+
+      if (r.assignedFromWallet) {
+        portfolioAllocated += r.buyingValue;
+        if (isSold) {
+          const spent =
+            r.sellAmountValue > 0 ? r.boughtValue : r.boughtValue + r.buyCharges;
+          const unspent = Math.max(0, r.buyingValue - spent);
+          returnedFromSoldTrades += unspent;
+          if (r.sellAmountValue > 0) {
+            portfolioWalletEarned += r.netProfitableAmount;
+          }
+        } else {
+          assignedInOpenTrades += r.buyingValue;
+        }
+      } else if (isSold && r.sellAmountValue > 0) {
+        portfolioWalletEarned += r.netProfit;
+      }
+    }
+  }
+
+  const portfolioTransfersIn = portfolioTransfers.reduce(
+    (sum, pt) => sum + pt.amount,
+    0
+  );
+  const portfolioTotalWithdrawn = portfolioWithdrawals.reduce(
+    (sum, pw) => sum + pw.amount,
+    0
+  );
+  const portfolioWalletBalance = Math.max(
+    0,
+    portfolioTransfersIn -
+      portfolioAllocated +
+      returnedFromSoldTrades +
+      portfolioWalletEarned -
+      portfolioTotalWithdrawn
+  );
+
+  const availableBalance =
+    manualNet +
+    assetsCredited -
+    liabilitiesDebited -
+    portfolioTransfersIn;
+
+  const portfolioNetImpact = portfolioProceeds - portfolioDeployed;
+
+  return {
+    manualDeposits,
+    manualWithdrawals,
+    manualNet,
+    assetsCredited,
+    liabilitiesDebited,
+    portfolioTransfersIn,
+    assignedInOpenTrades,
+    returnedFromSoldTrades,
+    portfolioDeployed,
+    portfolioProceeds,
+    portfolioNetImpact,
+    portfolioTotalProfits,
+    portfolioTotalWithdrawn,
+    portfolioWalletBalance,
+    availableBalance,
   };
 }
 

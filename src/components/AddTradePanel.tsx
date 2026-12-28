@@ -152,7 +152,7 @@ export const AddTradePanel: React.FC<AddTradePanelProps> = ({ onCreated }) => {
             </span>
             <input
               type="number"
-              step="0.01"
+              step="any"
               min="0"
               value={entryPriceStr}
               onChange={(e) => setEntryPriceStr(e.target.value)}

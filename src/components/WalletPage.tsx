@@ -53,7 +53,6 @@ interface LedgerItem {
 export const WalletPage: React.FC = () => {
   const {
     activePortfolio,
-    portfolios,
     walletEntries,
     portfolioTransfers,
     portfolioWithdrawals,
@@ -241,40 +240,38 @@ export const WalletPage: React.FC = () => {
       })),
     ];
 
-    for (const p of portfolios) {
-      const rows = computePortfolioRows(p.rows, p.params);
-      for (const r of rows) {
-        if (r.assignedFromWallet && r.buyingValue > 0) {
+    const activeRows = computePortfolioRows(activePortfolio.rows, activePortfolio.params);
+    for (const r of activeRows) {
+      if (r.assignedFromWallet && r.buyingValue > 0) {
+        items.push({
+          id: `trade_alloc_${activePortfolio.id}_${r.id}`,
+          kind: 'debit',
+          title: `${r.ticker || `Trade #${r.rowNumber}`} (${activePortfolio.name})`,
+          subtitle:
+            r.status === 'sold'
+              ? 'Trade Budget Assigned'
+              : 'Assigned to Open Trade',
+          amount: r.buyingValue,
+          timestamp: activePortfolio.updatedAt,
+          icon: Briefcase01Icon,
+        });
+      }
+      if (r.status === 'sold' && r.sellAmountValue > 0) {
+        const creditAmt = r.assignedFromWallet
+          ? r.netProfitableAmount
+          : r.netProfit;
+        if (creditAmt !== 0) {
           items.push({
-            id: `trade_alloc_${p.id}_${r.id}`,
-            kind: 'debit',
-            title: `${r.ticker || `Trade #${r.rowNumber}`} (${p.name})`,
-            subtitle:
-              r.status === 'sold'
-                ? 'Trade Budget Assigned'
-                : 'Assigned to Open Trade',
-            amount: r.buyingValue,
-            timestamp: p.updatedAt,
-            icon: Briefcase01Icon,
+            id: `trade_sold_${activePortfolio.id}_${r.id}`,
+            kind: creditAmt >= 0 ? 'credit' : 'debit',
+            title: `${r.ticker || `Trade #${r.rowNumber}`} Sold`,
+            subtitle: r.assignedFromWallet
+              ? 'Sold Proceeds & Profit'
+              : 'Net Trade Profit',
+            amount: Math.abs(creditAmt),
+            timestamp: activePortfolio.updatedAt,
+            icon: ChartIncreaseIcon,
           });
-        }
-        if (r.status === 'sold' && r.sellAmountValue > 0) {
-          const creditAmt = r.assignedFromWallet
-            ? r.netProfitableAmount
-            : r.netProfit;
-          if (creditAmt !== 0) {
-            items.push({
-              id: `trade_sold_${p.id}_${r.id}`,
-              kind: creditAmt >= 0 ? 'credit' : 'debit',
-              title: `${r.ticker || `Trade #${r.rowNumber}`} Sold`,
-              subtitle: r.assignedFromWallet
-                ? 'Sold Proceeds & Profit'
-                : 'Net Trade Profit',
-              amount: Math.abs(creditAmt),
-              timestamp: p.updatedAt,
-              icon: ChartIncreaseIcon,
-            });
-          }
         }
       }
     }
@@ -282,7 +279,7 @@ export const WalletPage: React.FC = () => {
     return items.sort(
       (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
     );
-  }, [portfolioTransfers, portfolioWithdrawals, portfolios]);
+  }, [portfolioTransfers, portfolioWithdrawals, activePortfolio]);
 
   const activeBalance =
     subTab === 'financial'

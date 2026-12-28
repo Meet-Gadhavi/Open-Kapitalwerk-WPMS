@@ -26,6 +26,7 @@ import { CreatePortfolioPage } from './components/CreatePortfolioPage';
 import { SplashScreen } from './components/SplashScreen';
 import { AuthPage } from './components/AuthPage';
 import { OnboardingPage } from './components/OnboardingPage';
+import { OAuthConsentPage } from './components/OAuthConsentPage';
 import { OpenSetupWizard } from './components/OpenSetupWizard';
 import { PwaInstallPrompt } from './components/PwaInstallPrompt';
 
@@ -70,12 +71,16 @@ const MainShell: React.FC = () => {
     };
   }, []);
 
+  const isOAuthAuthorize =
+    typeof window !== 'undefined' &&
+    window.location.pathname.replace(/\/+$/, '') === '/oauth/authorize';
+
   useEffect(() => {
-    if (showSplash || !setupChecked || needsInfraSetup || authLoading || !userProfile || needsOnboarding) return;
+    if (showSplash || !setupChecked || needsInfraSetup || authLoading || !userProfile || needsOnboarding || isOAuthAuthorize) return;
     if (typeof window !== 'undefined' && window.location.pathname === '/') {
       window.history.replaceState(null, '', '/dashboard');
     }
-  }, [showSplash, setupChecked, needsInfraSetup, authLoading, userProfile, needsOnboarding]);
+  }, [showSplash, setupChecked, needsInfraSetup, authLoading, userProfile, needsOnboarding, isOAuthAuthorize]);
 
   const ready = !authLoading && setupChecked;
   const splashNode = showSplash ? (
@@ -99,6 +104,15 @@ const MainShell: React.FC = () => {
     return (
       <>
         <AuthPage />
+        {splashNode}
+      </>
+    );
+  }
+
+  if (isOAuthAuthorize) {
+    return (
+      <>
+        <OAuthConsentPage />
         {splashNode}
       </>
     );

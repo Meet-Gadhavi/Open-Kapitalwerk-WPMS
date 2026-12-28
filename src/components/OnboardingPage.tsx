@@ -96,33 +96,33 @@ export const OnboardingPage: React.FC = () => {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F8F6FF] px-4 py-8 text-slate-900">
-      <div className="w-full max-w-3xl space-y-6">
+    <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-[#F8F6FF] px-3.5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-slate-900 sm:px-4 sm:py-8">
+      <div className="w-full max-w-3xl space-y-4 sm:space-y-6">
         {/* Brand & Welcome Header */}
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+          <div className="flex min-w-0 items-center gap-3">
             <img
               src="/Feednexa%20hahaha.png"
               alt="KapitalWerk"
-              className="h-10 w-10 rounded-xl bg-white p-1.5 shadow-2xs ring-1 ring-[#E6DEFF] object-contain"
+              className="h-10 w-10 shrink-0 rounded-xl bg-white p-1.5 shadow-2xs ring-1 ring-[#E6DEFF] object-contain"
             />
-            <div>
-              <h1 className="font-['IBM_Plex_Sans'] text-xl font-bold tracking-tight text-[#35168A]">
+            <div className="min-w-0 flex-1">
+              <h1 className="truncate font-['IBM_Plex_Sans'] text-lg font-bold tracking-tight text-[#35168A] sm:text-xl">
                 Welcome, {userProfile?.name ?? 'Investor'}
               </h1>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs leading-snug text-slate-500">
                 Set up your starting wallet and first investment portfolio.
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="rounded-full border border-[#D4C6FB] bg-white px-3 py-1 font-['Open_Sans'] text-[11px] font-semibold text-[#5628D9]">
+          <div className="flex shrink-0 items-center justify-between gap-2 sm:justify-end">
+            <span className="whitespace-nowrap rounded-full border border-[#D4C6FB] bg-white px-3 py-1 font-['Open_Sans'] text-[11px] font-semibold text-[#5628D9]">
               Step {step} of {ONBOARDING_STEPS.length}
             </span>
             <button
               type="button"
               onClick={() => void logout()}
-              className="rounded-full border border-slate-200 bg-white px-3 py-1 font-['Open_Sans'] text-[11px] font-semibold text-slate-600 transition hover:bg-slate-50"
+              className="whitespace-nowrap rounded-full border border-slate-200 bg-white px-3 py-1 font-['Open_Sans'] text-[11px] font-semibold text-slate-600 transition hover:bg-slate-50"
             >
               Sign out
             </button>
@@ -130,7 +130,7 @@ export const OnboardingPage: React.FC = () => {
         </div>
 
         {/* Animated Progress Bar & Step Indicators */}
-        <div className="rounded-xl border border-[#E6DEFF] bg-white p-5 shadow-2xs space-y-4">
+        <div className="space-y-3 rounded-xl border border-[#E6DEFF] bg-white p-3.5 shadow-2xs sm:space-y-4 sm:p-5">
           <div className="relative h-2 w-full overflow-hidden rounded-full bg-[#F4F0FF]">
             <div
               className="h-full rounded-full bg-[#5628D9] transition-all duration-300 ease-out"
@@ -138,7 +138,7 @@ export const OnboardingPage: React.FC = () => {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2.5">
             {ONBOARDING_STEPS.map((item) => {
               const done = step > item.step;
               const current = step === item.step;
@@ -154,7 +154,7 @@ export const OnboardingPage: React.FC = () => {
                   onClick={() => {
                     if (canJump) setStep(item.step as 1 | 2 | 3 | 4);
                   }}
-                  className={`flex items-center gap-2.5 rounded-lg border p-2.5 text-left transition ${
+                  className={`flex min-w-0 items-center gap-2 rounded-lg border p-2 text-left transition sm:gap-2.5 sm:p-2.5 ${
                     current
                       ? 'border-[#5628D9] bg-[#F4F0FF]'
                       : done
@@ -177,11 +177,11 @@ export const OnboardingPage: React.FC = () => {
                       item.step
                     )}
                   </span>
-                  <div className="min-w-0">
-                    <div className="truncate text-xs font-bold text-slate-900">
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate text-[11px] font-bold text-slate-900 sm:text-xs">
                       {item.title}
                     </div>
-                    <div className="hidden truncate text-[10px] text-slate-500 sm:block">
+                    <div className="truncate text-[10px] text-slate-500">
                       {item.subtitle}
                     </div>
                   </div>
@@ -194,12 +194,12 @@ export const OnboardingPage: React.FC = () => {
         {/* Step Content Card */}
         <div
           key={step}
-          className="kw-page-enter rounded-xl border border-[#E6DEFF] bg-white p-6 shadow-2xs space-y-5"
+          className="kw-page-enter space-y-4 rounded-xl border border-[#E6DEFF] bg-white p-4 shadow-2xs sm:space-y-5 sm:p-6"
         >
           {/* STEP 1: Currency & Starting Financial Wallet */}
           {step === 1 && (
             <>
-              <div className="mx-auto max-w-xs">
+              <div className="w-full sm:mx-auto sm:max-w-xs">
                 <label className="mb-1.5 block text-center font-['Open_Sans'] text-xs font-semibold text-slate-700">
                   Preferred Currency
                 </label>
@@ -215,7 +215,7 @@ export const OnboardingPage: React.FC = () => {
                 <label className="mb-3 block text-center font-['Open_Sans'] text-xs font-semibold text-slate-700">
                   Starting Financial Wallet Balance ({currency}) — Optional
                 </label>
-                <div className="inline-flex items-center gap-3">
+                <div className="inline-flex max-w-full items-center justify-center gap-2.5 sm:gap-3">
                   <button
                     type="button"
                     aria-label="Decrease starting balance"
@@ -224,14 +224,14 @@ export const OnboardingPage: React.FC = () => {
                       setInitialWalletStr(String(next));
                       setWalletSpin((prev) => ({ key: (prev?.key ?? 0) + 1, dir: 'down' }));
                     }}
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#5628D9] shadow-2xs ring-1 ring-[#D4C6FB] transition hover:bg-[#F4F0FF] active:scale-95"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-[#5628D9] shadow-2xs ring-1 ring-[#D4C6FB] transition hover:bg-[#F4F0FF] active:scale-95 sm:h-10 sm:w-10"
                   >
                     <HugeiconsIcon icon={MinusSignIcon} size={17} strokeWidth={2.3} />
                   </button>
 
                   <div
                     key={walletSpin?.key ?? 0}
-                    className={`flex min-w-[96px] items-center justify-center gap-0.5 px-2 ${
+                    className={`flex min-w-[88px] max-w-[200px] items-center justify-center gap-0.5 px-1.5 sm:min-w-[96px] sm:px-2 ${
                       walletSpin?.dir === 'up'
                         ? 'kw-num-spin-up'
                         : walletSpin?.dir === 'down'
@@ -253,7 +253,7 @@ export const OnboardingPage: React.FC = () => {
                       }}
                       placeholder="0"
                       style={{
-                        width: `${Math.max(1, (initialWalletStr || '0').length) + 0.4}ch`,
+                        width: `${Math.min(12, Math.max(1, (initialWalletStr || '0').length)) + 0.4}ch`,
                       }}
                       className="font-mono-num shrink-0 bg-transparent py-1 text-left text-xl font-bold text-slate-900 outline-none"
                     />
@@ -267,7 +267,7 @@ export const OnboardingPage: React.FC = () => {
                       setInitialWalletStr(String(next));
                       setWalletSpin((prev) => ({ key: (prev?.key ?? 0) + 1, dir: 'up' }));
                     }}
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#5628D9] text-white shadow-2xs transition hover:bg-[#461EB8] active:scale-95"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#5628D9] text-white shadow-2xs transition hover:bg-[#461EB8] active:scale-95 sm:h-10 sm:w-10"
                   >
                     <HugeiconsIcon icon={Add01Icon} size={17} strokeWidth={2.3} />
                   </button>
@@ -289,7 +289,7 @@ export const OnboardingPage: React.FC = () => {
                   onChange={(e) => setPortfolioName(e.target.value)}
                   placeholder="e.g. Core Equity, Tech Swing, Long-Term"
                   autoFocus
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#5628D9] focus:ring-2 focus:ring-[#5628D9]/20"
+                  className="w-full rounded-lg border border-slate-200 px-3 py-2.5 text-base text-slate-900 outline-none transition focus:border-[#5628D9] focus:ring-2 focus:ring-[#5628D9]/20 sm:text-sm"
                 />
               </div>
 
@@ -301,14 +301,14 @@ export const OnboardingPage: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-3 rounded-xl border border-[#E6DEFF] bg-[#F8F6FF] p-3.5">
-                <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg bg-[#E6DEFF] text-[#5628D9]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#E6DEFF] text-[#5628D9]">
                   <PortfolioAvatar icon={icon} size={20} />
                 </div>
-                <div>
-                  <div className="font-['IBM_Plex_Sans'] text-sm font-bold text-slate-900">
+                <div className="min-w-0 flex-1">
+                  <div className="truncate font-['IBM_Plex_Sans'] text-sm font-bold text-slate-900">
                     {portfolioName.trim() || 'Your Portfolio'}
                   </div>
-                  <div className="text-xs text-slate-500">
+                  <div className="truncate text-xs text-slate-500">
                     Owner: {userProfile?.name ?? 'Investor'} · Currency: {currency}
                   </div>
                 </div>
@@ -339,7 +339,7 @@ export const OnboardingPage: React.FC = () => {
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
                 {([0, 1, 2, 3] as const).map((idx) => (
                   <div key={idx}>
                     <label className="mb-1 block text-[11px] font-medium text-slate-500">
@@ -351,7 +351,7 @@ export const OnboardingPage: React.FC = () => {
                       min="0"
                       value={stepPercentages[idx]}
                       onChange={(e) => handleStepChange(idx, e.target.value)}
-                      className="font-mono-num w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-900 outline-none transition focus:border-[#5628D9] focus:ring-2 focus:ring-[#5628D9]/20"
+                      className="font-mono-num w-full rounded-lg border border-slate-200 px-3 py-2 text-base font-semibold text-slate-900 outline-none transition focus:border-[#5628D9] focus:ring-2 focus:ring-[#5628D9]/20 sm:text-sm"
                     />
                   </div>
                 ))}
@@ -363,7 +363,7 @@ export const OnboardingPage: React.FC = () => {
                     key={preset.label}
                     type="button"
                     onClick={() => setStepPercentages([...preset.values])}
-                    className="w-full rounded-lg border border-[#E6DEFF] bg-[#F8F6FF] px-3 py-2 text-center text-xs font-medium text-[#35168A] transition hover:border-[#5628D9] hover:bg-[#F4F0FF]"
+                    className="w-full rounded-lg border border-[#E6DEFF] bg-[#F8F6FF] px-3 py-2.5 text-center text-xs font-medium text-[#35168A] transition hover:border-[#5628D9] hover:bg-[#F4F0FF] sm:py-2"
                   >
                     {preset.label}
                   </button>
@@ -375,7 +375,7 @@ export const OnboardingPage: React.FC = () => {
           {/* STEP 4: Fees & Review */}
           {step === 4 && (
             <>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
                 <div>
                   <label className="mb-1.5 block text-xs font-semibold text-slate-700">
                     Buy Charges (%)
@@ -389,7 +389,7 @@ export const OnboardingPage: React.FC = () => {
                       const val = parseFloat(e.target.value);
                       setBuyChargePercent(Number.isNaN(val) ? 0 : Math.max(0, val));
                     }}
-                    className="font-mono-num w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-900 outline-none transition focus:border-[#5628D9] focus:ring-2 focus:ring-[#5628D9]/20"
+                    className="font-mono-num w-full rounded-lg border border-slate-200 px-3 py-2 text-base font-semibold text-slate-900 outline-none transition focus:border-[#5628D9] focus:ring-2 focus:ring-[#5628D9]/20 sm:text-sm"
                   />
                 </div>
 
@@ -406,44 +406,50 @@ export const OnboardingPage: React.FC = () => {
                       const val = parseFloat(e.target.value);
                       setSellChargePercent(Number.isNaN(val) ? 0 : Math.max(0, val));
                     }}
-                    className="font-mono-num w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-900 outline-none transition focus:border-[#5628D9] focus:ring-2 focus:ring-[#5628D9]/20"
+                    className="font-mono-num w-full rounded-lg border border-slate-200 px-3 py-2 text-base font-semibold text-slate-900 outline-none transition focus:border-[#5628D9] focus:ring-2 focus:ring-[#5628D9]/20 sm:text-sm"
                   />
                 </div>
               </div>
 
               {/* Summary Preview */}
-              <div className="rounded-xl border border-[#D4C6FB] bg-[#F4F0FF]/50 p-4 space-y-2 text-xs">
+              <div className="space-y-2.5 rounded-xl border border-[#D4C6FB] bg-[#F4F0FF]/50 p-3.5 text-xs sm:p-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg bg-[#E6DEFF] text-[#5628D9]">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#E6DEFF] text-[#5628D9]">
                     <PortfolioAvatar icon={icon} size={16} />
                   </div>
-                  <div>
-                    <div className="font-bold text-slate-900">
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate font-bold text-slate-900">
                       {portfolioName.trim()} ({currency})
                     </div>
-                    <div className="text-[11px] text-slate-500">
+                    <div className="truncate text-[11px] text-slate-500">
                       Owner: {userProfile?.name ?? 'Investor'} · Starting Wallet: {formatMoney(initialDepositValue, currency)}
                     </div>
                   </div>
                 </div>
-                <div className="flex flex-wrap gap-4 pt-1 font-mono-num text-[11px] text-slate-700">
-                  <span>Steps: {stepPercentages.join(' / ')}%</span>
-                  <span>Buy Fee: {buyChargePercent}%</span>
-                  <span>Sell Fee: {sellChargePercent}%</span>
+                <div className="flex flex-wrap items-center gap-2 pt-0.5 font-mono-num text-[11px] text-slate-700">
+                  <span className="rounded-md bg-white/80 px-2 py-1 ring-1 ring-[#E6DEFF]">
+                    Steps: {stepPercentages.join(' / ')}%
+                  </span>
+                  <span className="rounded-md bg-white/80 px-2 py-1 ring-1 ring-[#E6DEFF]">
+                    Buy Fee: {buyChargePercent}%
+                  </span>
+                  <span className="rounded-md bg-white/80 px-2 py-1 ring-1 ring-[#E6DEFF]">
+                    Sell Fee: {sellChargePercent}%
+                  </span>
                 </div>
               </div>
             </>
           )}
 
           {/* Footer Navigation */}
-          <div className="flex items-center justify-between border-t border-slate-100 pt-4">
+          <div className="flex items-center justify-between gap-2.5 border-t border-slate-100 pt-4">
             <button
               type="button"
               onClick={() => {
                 if (step > 1) setStep((s) => (s - 1) as 1 | 2 | 3 | 4);
               }}
               disabled={step === 1}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-600 transition hover:bg-slate-50 disabled:opacity-40"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50 disabled:opacity-40 sm:flex-initial sm:py-2"
             >
               <HugeiconsIcon icon={ArrowLeft01Icon} size={14} strokeWidth={2} />
               <span>Back</span>
@@ -454,7 +460,7 @@ export const OnboardingPage: React.FC = () => {
                 type="button"
                 disabled={step === 2 && !portfolioName.trim()}
                 onClick={() => setStep((s) => (s + 1) as 1 | 2 | 3 | 4)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#5628D9] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#461EB8] disabled:opacity-50"
+                className="inline-flex flex-[1.6] items-center justify-center gap-1.5 rounded-lg bg-[#5628D9] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#461EB8] disabled:opacity-50 sm:flex-initial sm:py-2"
               >
                 <span>Continue</span>
                 <HugeiconsIcon icon={ArrowRight01Icon} size={14} strokeWidth={2} />
@@ -463,7 +469,7 @@ export const OnboardingPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleFinish}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#5628D9] px-5 py-2 text-xs font-semibold text-white shadow-2xs transition hover:bg-[#461EB8]"
+                className="inline-flex flex-[1.6] items-center justify-center gap-1.5 rounded-lg bg-[#5628D9] px-5 py-2.5 text-xs font-semibold text-white shadow-2xs transition hover:bg-[#461EB8] sm:flex-initial sm:py-2"
               >
                 <HugeiconsIcon icon={CheckmarkCircle02Icon} size={15} strokeWidth={2.2} />
                 <span>Go to Dashboard</span>

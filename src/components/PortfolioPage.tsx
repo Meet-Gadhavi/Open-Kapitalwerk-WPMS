@@ -852,8 +852,8 @@ const TradeAccordion: React.FC<TradeAccordionProps> = ({
                     </span>
                     <input
                       type="number"
-                      step="0.01"
-                      min="0.01"
+                      step="any"
+                      min="0"
                       value={customBuyingPriceStr}
                       onChange={(e) => setCustomBuyingPriceStr(e.target.value)}
                       placeholder="Buying Point"
@@ -1171,8 +1171,8 @@ const TradeAccordion: React.FC<TradeAccordionProps> = ({
                     </span>
                     <input
                       type="number"
-                      step="0.01"
-                      min="0.01"
+                      step="any"
+                      min="0"
                       value={sellPriceStr}
                       onChange={(e) => setSellPriceStr(e.target.value)}
                       placeholder="Selling Price"

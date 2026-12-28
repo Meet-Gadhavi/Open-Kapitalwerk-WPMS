@@ -1,3 +1,5 @@
+import { handleMcpAndOAuthRoutes } from './mcpServer';
+
 interface D1PreparedStatement {
   bind(...values: unknown[]): D1PreparedStatement;
   all<T = Record<string, unknown>>(): Promise<{ results: T[] }>;
@@ -115,6 +117,41 @@ const SCHEMA_STATEMENTS = [
     created_at TEXT NOT NULL
   )`,
   `CREATE INDEX IF NOT EXISTS idx_kw_push_user ON kw_push_subscriptions(user_id)`,
+  `CREATE TABLE IF NOT EXISTS kw_oauth_clients (
+    client_id TEXT PRIMARY KEY,
+    client_name TEXT NOT NULL,
+    redirect_uris_json TEXT NOT NULL,
+    grant_types_json TEXT NOT NULL,
+    token_endpoint_auth_method TEXT NOT NULL DEFAULT 'none',
+    created_at TEXT NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS kw_oauth_codes (
+    code_hash TEXT PRIMARY KEY,
+    client_id TEXT NOT NULL,
+    user_id TEXT NOT NULL,
+    redirect_uri TEXT NOT NULL,
+    code_challenge TEXT NOT NULL,
+    code_challenge_method TEXT NOT NULL DEFAULT 'S256',
+    scope TEXT NOT NULL,
+    expires_at TEXT NOT NULL,
+    created_at TEXT NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_kw_oauth_codes_expires ON kw_oauth_codes(expires_at)`,
+  `CREATE TABLE IF NOT EXISTS kw_oauth_tokens (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    client_id TEXT NOT NULL,
+    client_name TEXT NOT NULL,
+    token_hash TEXT NOT NULL UNIQUE,
+    refresh_token_hash TEXT,
+    token_type TEXT NOT NULL DEFAULT 'oauth',
+    scope TEXT NOT NULL,
+    expires_at TEXT NOT NULL,
+    last_used_at TEXT,
+    created_at TEXT NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_kw_oauth_tokens_user ON kw_oauth_tokens(user_id)`,
+  `CREATE INDEX IF NOT EXISTS idx_kw_oauth_tokens_refresh ON kw_oauth_tokens(refresh_token_hash)`,
 ] as const;
 
 let schemaReadyPromise: Promise<void> | null = null;
@@ -274,7 +311,11 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
-    if (url.pathname.startsWith('/api/') && url.pathname !== '/api/setup/status') {
+    if (
+      (url.pathname.startsWith('/api/') && url.pathname !== '/api/setup/status') ||
+      url.pathname.startsWith('/oauth/') ||
+      url.pathname === '/mcp'
+    ) {
       try {
         await ensureSchema(env.DB);
       } catch (err) {
@@ -311,6 +352,16 @@ export default {
         ),
         pushConfigured: Boolean(env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY),
       });
+    }
+
+    const mcpOrOAuthResponse = await handleMcpAndOAuthRoutes({
+      request,
+      url,
+      env,
+      getSessionUser: () => getSessionUser(request, env),
+    });
+    if (mcpOrOAuthResponse) {
+      return mcpOrOAuthResponse;
     }
 
     if (url.pathname === '/api/setup/status') {
@@ -584,6 +635,12 @@ export default {
 
       try {
         await env.DB.batch([
+          env.DB.prepare('DELETE FROM kw_oauth_tokens WHERE user_id = ?').bind(
+            session.user.id
+          ),
+          env.DB.prepare('DELETE FROM kw_oauth_codes WHERE user_id = ?').bind(
+            session.user.id
+          ),
           env.DB.prepare('DELETE FROM kw_push_subscriptions WHERE user_id = ?').bind(
             session.user.id
           ),

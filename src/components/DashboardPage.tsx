@@ -82,10 +82,10 @@ export const DashboardPage: React.FC = () => {
   const hasSoldTrades = totals.totalSellAmount > 0;
   const initialBuyingValue = computedRows[0]?.buyingValue ?? 0;
 
-  // 1. Capital Allocation by Ticker (Donut)
+  // 1. Capital Allocation by Ticker (Donut — active/open deployed capital, excludes sold trades)
   const allocMap = new Map<string, number>();
   for (const row of computedRows) {
-    if (row.boughtValue <= 0) continue;
+    if (row.status === 'sold' || row.boughtValue <= 0) continue;
     const label = row.ticker.trim().toUpperCase() || `Row ${row.rowNumber}`;
     allocMap.set(label, (allocMap.get(label) ?? 0) + row.boughtValue);
   }

@@ -29,6 +29,7 @@ import {
   INITIAL_PORTFOLIOS,
   computePortfolioRows,
   computePortfolioTotals,
+  computeWalletSummary,
   createEmptyRow,
 } from '../utils/calculations';
 import { collectDueOccurrences, formatScheduleSummary, getNextOccurrence } from '../utils/scheduler';
@@ -319,7 +320,12 @@ export const PmsProvider: React.FC<{ children: React.ReactNode }> = ({
     setWalletEntries([]);
     setPortfolioTransfers([]);
     setPortfolioWithdrawals([]);
-    setActiveTab('dashboard');
+    if (
+      typeof window === 'undefined' ||
+      window.location.pathname !== '/oauth/authorize'
+    ) {
+      setActiveTab('dashboard');
+    }
   };
 
   // Check active session (/api/auth/me) and hydrate user-scoped state (/api/state) on mount
@@ -465,9 +471,12 @@ export const PmsProvider: React.FC<{ children: React.ReactNode }> = ({
 
   useEffect(() => {
     if (portfolios.length > 0 && activePortfolio.id !== activePortfolioId) {
-      setActivePortfolioId(activePortfolio.id);
+      setActivePortfolioIdState(activePortfolio.id);
     }
   }, [portfolios.length, activePortfolio.id, activePortfolioId]);
+
+  const activeCurrencyRef = useRef(activePortfolio.currency);
+  activeCurrencyRef.current = activePortfolio.currency;
 
   // Live scheduler: checks recurring Assets (credit) & Liabilities (debit) every 15s
   useEffect(() => {
@@ -489,7 +498,7 @@ export const PmsProvider: React.FC<{ children: React.ReactNode }> = ({
                     window.localStorage.setItem(remKey, '1');
                     void showPhoneNotification({
                       title: `Upcoming Credit in ~8h: ${entry.name}`,
-                      body: `${activePortfolio.currency}${entry.amount.toFixed(2)} will be credited at ${entry.schedule.time ?? 'scheduled time'}.`,
+                      body: `${activeCurrencyRef.current}${entry.amount.toFixed(2)} will be credited at ${entry.schedule.time ?? 'scheduled time'}.`,
                       tag: remKey,
                       url: '/accounts',
                     });
@@ -518,7 +527,7 @@ export const PmsProvider: React.FC<{ children: React.ReactNode }> = ({
           if (entry.emailNotifications) {
             void showPhoneNotification({
               title: `Asset Credited: ${entry.name}`,
-              body: `+${activePortfolio.currency}${entry.amount.toFixed(2)} credited to your Accounts & Wallet.`,
+              body: `+${activeCurrencyRef.current}${entry.amount.toFixed(2)} credited to your Accounts & Wallet.`,
               tag: `kw_credit_${entry.id}_${due[due.length - 1]}`,
               url: '/accounts',
             });
@@ -546,7 +555,7 @@ export const PmsProvider: React.FC<{ children: React.ReactNode }> = ({
                     window.localStorage.setItem(remKey, '1');
                     void showPhoneNotification({
                       title: `Upcoming Debit in ~8h: ${entry.name}`,
-                      body: `${activePortfolio.currency}${entry.amount.toFixed(2)} will be debited at ${entry.schedule.time ?? 'scheduled time'}.`,
+                      body: `${activeCurrencyRef.current}${entry.amount.toFixed(2)} will be debited at ${entry.schedule.time ?? 'scheduled time'}.`,
                       tag: remKey,
                       url: '/accounts',
                     });
@@ -575,7 +584,7 @@ export const PmsProvider: React.FC<{ children: React.ReactNode }> = ({
           if (entry.emailNotifications) {
             void showPhoneNotification({
               title: `Liability Debited: ${entry.name}`,
-              body: `-${activePortfolio.currency}${entry.amount.toFixed(2)} debited from your Accounts & Wallet.`,
+              body: `-${activeCurrencyRef.current}${entry.amount.toFixed(2)} debited from your Accounts & Wallet.`,
               tag: `kw_debit_${entry.id}_${due[due.length - 1]}`,
               url: '/accounts',
             });
@@ -1084,103 +1093,18 @@ export const PmsProvider: React.FC<{ children: React.ReactNode }> = ({
     setWalletEntries((prev) => prev.filter((w) => w.id !== id));
   };
 
-  const walletSummary = useMemo<WalletSummary>(() => {
-    let manualDeposits = 0;
-    let manualWithdrawals = 0;
-    for (const w of walletEntries) {
-      if (w.type === 'deposit') manualDeposits += w.amount;
-      else manualWithdrawals += w.amount;
-    }
-    const manualNet = manualDeposits - manualWithdrawals;
-
-    const assetsCredited = assets.reduce(
-      (sum, a) => sum + a.amount * a.occurrencesCount,
-      0
-    );
-    const liabilitiesDebited = liabilities.reduce(
-      (sum, l) => sum + l.amount * l.occurrencesCount,
-      0
-    );
-
-    let portfolioAllocated = 0;
-    let assignedInOpenTrades = 0;
-    let returnedFromSoldTrades = 0;
-    let portfolioDeployed = 0;
-    let portfolioProceeds = 0;
-    let portfolioTotalProfits = 0;
-    let portfolioWalletEarned = 0;
-
-    for (const p of portfolios) {
-      const rows = computePortfolioRows(p.rows, p.params);
-      for (const r of rows) {
-        const isSold = r.status === 'sold';
-        portfolioDeployed += r.boughtValue + r.buyCharges;
-        if (isSold && r.sellAmountValue > 0) {
-          portfolioProceeds += r.sellAmountValue - r.sellCharges;
-          portfolioTotalProfits += r.netProfit;
-        }
-
-        if (r.assignedFromWallet) {
-          portfolioAllocated += r.buyingValue;
-          if (isSold) {
-            const spent = r.boughtValue + r.buyCharges;
-            const unspent = Math.max(0, r.buyingValue - spent);
-            returnedFromSoldTrades += unspent;
-            if (r.sellAmountValue > 0) {
-              portfolioWalletEarned += r.netProfitableAmount;
-            }
-          } else {
-            assignedInOpenTrades += r.buyingValue;
-          }
-        } else if (isSold && r.sellAmountValue > 0) {
-          portfolioWalletEarned += r.netProfit;
-        }
-      }
-    }
-
-    const portfolioTransfersIn = portfolioTransfers.reduce(
-      (sum, pt) => sum + pt.amount,
-      0
-    );
-    const portfolioTotalWithdrawn = portfolioWithdrawals.reduce(
-      (sum, pw) => sum + pw.amount,
-      0
-    );
-    const portfolioWalletBalance = Math.max(
-      0,
-      portfolioTransfersIn -
-        portfolioAllocated +
-        returnedFromSoldTrades +
-        portfolioWalletEarned -
-        portfolioTotalWithdrawn
-    );
-
-    const availableBalance =
-      manualNet +
-      assetsCredited -
-      liabilitiesDebited -
-      portfolioTransfersIn;
-
-    const portfolioNetImpact = portfolioProceeds - portfolioDeployed;
-
-    return {
-      manualDeposits,
-      manualWithdrawals,
-      manualNet,
-      assetsCredited,
-      liabilitiesDebited,
-      portfolioTransfersIn,
-      assignedInOpenTrades,
-      returnedFromSoldTrades,
-      portfolioDeployed,
-      portfolioProceeds,
-      portfolioNetImpact,
-      portfolioTotalProfits,
-      portfolioTotalWithdrawn,
-      portfolioWalletBalance,
-      availableBalance,
-    };
-  }, [walletEntries, portfolioTransfers, portfolioWithdrawals, assets, liabilities, portfolios]);
+  const walletSummary = useMemo<WalletSummary>(
+    () =>
+      computeWalletSummary({
+        portfolio: activePortfolio,
+        walletEntries,
+        portfolioTransfers,
+        portfolioWithdrawals,
+        assets,
+        liabilities,
+      }),
+    [walletEntries, portfolioTransfers, portfolioWithdrawals, assets, liabilities, activePortfolio]
+  );
 
   const transferToPortfolioWallet = (amount: number, note: string) => {
     const cleanAmount = Number.isFinite(amount) ? Math.max(0, amount) : 0;
@@ -1325,7 +1249,6 @@ export const PmsProvider: React.FC<{ children: React.ReactNode }> = ({
       }
 
       remoteReadyRef.current = false;
-      setUserProfile(data.user);
 
       const stateRes = await fetch('/api/state', { cache: 'no-store' });
       const stateData = stateRes.ok ? await readJsonSafe<Record<string, unknown>>(stateRes) : null;
@@ -1334,8 +1257,14 @@ export const PmsProvider: React.FC<{ children: React.ReactNode }> = ({
       } else {
         resetAllWorkspaceState();
       }
+      if (
+        typeof window === 'undefined' ||
+        window.location.pathname !== '/oauth/authorize'
+      ) {
+        setActiveTab('dashboard');
+      }
       remoteReadyRef.current = true;
-      setActiveTab('dashboard');
+      setUserProfile(data.user);
       return { ok: true };
     } catch {
       return { ok: false, error: 'Network error. Please try again.' };
@@ -1431,11 +1360,11 @@ export const PmsProvider: React.FC<{ children: React.ReactNode }> = ({
     const set = new Set(tabs);
     if (set.has('portfolio')) {
       setPortfolios((prev) =>
-        prev.map((p) => ({
-          ...p,
-          rows: [],
-          updatedAt: new Date().toISOString(),
-        }))
+        prev.map((p) =>
+          p.id === activePortfolio.id
+            ? { ...p, rows: [], updatedAt: new Date().toISOString() }
+            : p
+        )
       );
     }
     if (set.has('accounts')) {
@@ -1450,11 +1379,15 @@ export const PmsProvider: React.FC<{ children: React.ReactNode }> = ({
     }
     if (set.has('settings')) {
       setPortfolios((prev) =>
-        prev.map((p) => ({
-          ...p,
-          params: { ...DEFAULT_PORTFOLIO_PARAMS },
-          updatedAt: new Date().toISOString(),
-        }))
+        prev.map((p) =>
+          p.id === activePortfolio.id
+            ? {
+                ...p,
+                params: { ...DEFAULT_PORTFOLIO_PARAMS },
+                updatedAt: new Date().toISOString(),
+              }
+            : p
+        )
       );
     }
   };
